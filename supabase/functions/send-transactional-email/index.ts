@@ -52,8 +52,12 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
-  const claims = parseJwtClaims(authHeader.slice('Bearer '.length).trim())
-  if (claims?.role !== 'service_role') {
+  // Accept the project's service key (new non-JWT format) or a legacy service_role JWT.
+  const bearer = authHeader.slice('Bearer '.length).trim()
+  const serviceKeyEnv = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+  const claims = parseJwtClaims(bearer)
+  const isServiceCaller = (serviceKeyEnv && bearer === serviceKeyEnv) || claims?.role === 'service_role'
+  if (!isServiceCaller) {
     return new Response(JSON.stringify({ error: 'Forbidden' }), {
       status: 403,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

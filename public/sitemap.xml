@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://konstelacja.org/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://konstelacja.org/projekty</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://konstelacja.org/oferta</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://konstelacja.org/innowacje</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://konstelacja.org/pisza-o-nas</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/ekosystem</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://konstelacja.org/misja</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://konstelacja.org/dotacje</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/platforma-erp-ai</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://konstelacja.org/polishassets</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://konstelacja.org/ciekawostki</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/sklep</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://konstelacja.org/faq</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://konstelacja.org/sklep/produkt/mug-cww</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/sklep/produkt/tee-comp</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/sklep/produkt/poster-pyr</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/sklep/produkt/book-zw</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/sklep/produkt/geo-guide</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/sklep/produkt/ebook-claude</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://konstelacja.org/sklep/produkt/support</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://konstelacja.org/</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/"/></url>
+  <url><loc>https://konstelacja.org/en</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/"/></url>
+  <url><loc>https://konstelacja.org/oferta</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/oferta"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/oferta"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/oferta"/></url>
+  <url><loc>https://konstelacja.org/en/oferta</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/oferta"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/oferta"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/oferta"/></url>
+  <url><loc>https://konstelacja.org/womenonboards</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/womenonboards"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/womenonboards"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/womenonboards"/></url>
+  <url><loc>https://konstelacja.org/en/womenonboards</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/womenonboards"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/womenonboards"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/womenonboards"/></url>
+  <url><loc>https://konstelacja.org/portal</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/portal"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/portal"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/portal"/></url>
+  <url><loc>https://konstelacja.org/en/portal</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/portal"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/portal"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/portal"/></url>
+  <url><loc>https://konstelacja.org/o-fundacji</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/o-fundacji"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/o-fundacji"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/o-fundacji"/></url>
+  <url><loc>https://konstelacja.org/en/o-fundacji</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/o-fundacji"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/o-fundacji"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/o-fundacji"/></url>
+  <url><loc>https://konstelacja.org/pisza-o-nas</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/pisza-o-nas"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/pisza-o-nas"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/pisza-o-nas"/></url>
+  <url><loc>https://konstelacja.org/en/pisza-o-nas</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/pisza-o-nas"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/pisza-o-nas"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/pisza-o-nas"/></url>
+  <url><loc>https://konstelacja.org/dokumenty</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/dokumenty"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/dokumenty"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/dokumenty"/></url>
+  <url><loc>https://konstelacja.org/en/dokumenty</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/dokumenty"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/dokumenty"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/dokumenty"/></url>
+  <url><loc>https://konstelacja.org/kontakt</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/kontakt"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/kontakt"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/kontakt"/></url>
+  <url><loc>https://konstelacja.org/en/kontakt</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/kontakt"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/kontakt"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/kontakt"/></url>
+  <url><loc>https://konstelacja.org/polityka-prywatnosci</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/polityka-prywatnosci"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/polityka-prywatnosci"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/polityka-prywatnosci"/></url>
+  <url><loc>https://konstelacja.org/en/polityka-prywatnosci</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/polityka-prywatnosci"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/polityka-prywatnosci"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/polityka-prywatnosci"/></url>
+  <url><loc>https://konstelacja.org/polityka-cookies</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/polityka-cookies"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/polityka-cookies"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/polityka-cookies"/></url>
+  <url><loc>https://konstelacja.org/en/polityka-cookies</loc><xhtml:link rel="alternate" hreflang="pl" href="https://konstelacja.org/polityka-cookies"/><xhtml:link rel="alternate" hreflang="en" href="https://konstelacja.org/en/polityka-cookies"/><xhtml:link rel="alternate" hreflang="x-default" href="https://konstelacja.org/polityka-cookies"/></url>
+  <url><loc>https://konstelacja.org/sklep</loc></url>
 </urlset>

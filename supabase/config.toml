@@ -4,7 +4,7 @@ project_id = "ggalulzsffstlalccceu"
 verify_jwt = true
 
 [functions.send-transactional-email]
-verify_jwt = true
+verify_jwt = false
 
 [functions.preview-transactional-email]
 verify_jwt = false
@@ -47,4 +47,13 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.generate-club-invoice]
+verify_jwt = false
+
+[functions.submit-inquiry]
+verify_jwt = false
+
+[functions.confirm-inquiry]
+verify_jwt = false
+
+[functions.verify-archive-password]
 verify_jwt = false

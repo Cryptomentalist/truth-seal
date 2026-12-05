@@ -7,6 +7,8 @@ import { template as invoiceIssued } from './invoice-issued.tsx'
 import { template as paymentFailed } from './payment-failed.tsx'
 import { template as orderRefunded } from './order-refunded.tsx'
 import { template as clubNotice } from './club-notice.tsx'
+import { template as inquiryNotification } from './inquiry-notification.tsx'
+import { template as inquiryConfirm } from './inquiry-confirm.tsx'
 
 // deno-lint-ignore no-explicit-any
 export interface TemplateEntry {
@@ -28,4 +30,6 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'payment-failed': paymentFailed,
   'order-refunded': orderRefunded,
   'club-notice': clubNotice,
+  'inquiry-notification': inquiryNotification,
+  'inquiry-confirm': inquiryConfirm,
 }

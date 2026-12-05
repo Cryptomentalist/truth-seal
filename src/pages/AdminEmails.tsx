@@ -278,6 +278,8 @@ const AdminEmails = () => {
               <RefreshCw className={`mr-2 h-4 w-4 ${fetching ? "animate-spin" : ""}`} />
               Odśwież
             </Button>
+            <Button variant="ghost" size="sm" onClick={() => navigate("/admin/zgloszenia")}>Zgłoszenia</Button>
+            <Button variant="ghost" size="sm" onClick={() => navigate("/admin/archiwum")}>Archiwum</Button>
             <Button variant="ghost" size="sm" onClick={() => navigate("/admin/sklep")}>
               Sklep
             </Button>

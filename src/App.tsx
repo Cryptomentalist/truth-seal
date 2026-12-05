@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import NewIndex from "./pages/NewIndex";
 import Projekty from "./pages/Projekty";
 import Oferta from "./pages/Oferta";
@@ -27,8 +27,51 @@ import Faktura from "./pages/Faktura";
 import AdminLogin from "./pages/AdminLogin";
 import AdminEmails from "./pages/AdminEmails";
 import AdminShop from "@/pages/AdminShop";
-import NotFound from "./pages/NotFound";
+import AdminInquiries from "./pages/AdminInquiries";
 import Depth3DProvider from "./components/Depth3DProvider";
+import SiteLayout from "./site/SiteLayout";
+import Home from "./site/pages/Home";
+import OfferPage from "./site/pages/OfferPage";
+import WobPage from "./site/pages/WobPage";
+import PortalPage from "./site/pages/PortalPage";
+import AboutPage from "./site/pages/AboutPage";
+import PressPage from "./site/pages/PressPage";
+import DocumentsPage from "./site/pages/DocumentsPage";
+import ContactPage from "./site/pages/ContactPage";
+import PrivacyPage from "./site/pages/PrivacyPage";
+import CookiesPage from "./site/pages/CookiesPage";
+import NotFoundPage from "./site/pages/NotFoundPage";
+import ConfirmPage from "./site/pages/ConfirmPage";
+import ArchiveGate from "./pages/archive/ArchiveGate";
+import ArchiveIndex from "./pages/archive/ArchiveIndex";
+
+const sitePages = [
+  ["oferta", OfferPage],
+  ["womenonboards", WobPage],
+  ["portal", PortalPage],
+  ["o-fundacji", AboutPage],
+  ["pisza-o-nas", PressPage],
+  ["dokumenty", DocumentsPage],
+  ["kontakt", ContactPage],
+  ["polityka-prywatnosci", PrivacyPage],
+  ["polityka-cookies", CookiesPage],
+  ["potwierdz", ConfirmPage],
+  ["404", NotFoundPage],
+] as const;
+
+// Old public addresses → closest page of the new site.
+const legacyRedirects: Record<string, string> = {
+  projekty: "/o-fundacji",
+  innowacje: "/o-fundacji",
+  ekosystem: "/o-fundacji",
+  misja: "/o-fundacji",
+  polishassets: "/o-fundacji",
+  faq: "/kontakt",
+  dotacje: "/dokumenty",
+  "platforma-erp-ai": "/oferta",
+  ciekawostki: "/pisza-o-nas",
+};
+
 
 
 
@@ -43,18 +86,33 @@ const App = () => (
       <BrowserRouter>
         
         <Routes>
-          <Route path="/" element={<NewIndex />} />
-          <Route path="/projekty" element={<Projekty />} />
-          <Route path="/oferta" element={<Oferta />} />
-          <Route path="/innowacje" element={<Innowacje />} />
-          <Route path="/pisza-o-nas" element={<PiszaONas />} />
-          <Route path="/ekosystem" element={<Ekosystem />} />
-          <Route path="/faq" element={<FAQ />} />
-          <Route path="/dotacje" element={<Grants />} />
-          <Route path="/misja" element={<Misja />} />
-          <Route path="/platforma-erp-ai" element={<PlatformaERP />} />
-          <Route path="/polishassets" element={<PolishAssets />} />
-          <Route path="/ciekawostki" element={<Ciekawostki />} />
+          <Route element={<SiteLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/en" element={<Home />} />
+            {sitePages.map(([slug, Page]) => [
+              <Route key={slug} path={`/${slug}`} element={<Page />} />,
+              <Route key={`en-${slug}`} path={`/en/${slug}`} element={<Page />} />,
+            ])}
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+          {Object.entries(legacyRedirects).map(([from, to]) => (
+            <Route key={from} path={`/${from}`} element={<Navigate to={to} replace />} />
+          ))}
+          <Route path="/admin/archiwum" element={<ArchiveGate />}>
+            <Route index element={<ArchiveIndex />} />
+            <Route path="strona" element={<NewIndex />} />
+            <Route path="strona/projekty" element={<Projekty />} />
+            <Route path="strona/oferta" element={<Oferta />} />
+            <Route path="strona/innowacje" element={<Innowacje />} />
+            <Route path="strona/pisza-o-nas" element={<PiszaONas />} />
+            <Route path="strona/ekosystem" element={<Ekosystem />} />
+            <Route path="strona/faq" element={<FAQ />} />
+            <Route path="strona/dotacje" element={<Grants />} />
+            <Route path="strona/misja" element={<Misja />} />
+            <Route path="strona/platforma-erp-ai" element={<PlatformaERP />} />
+            <Route path="strona/polishassets" element={<PolishAssets />} />
+            <Route path="strona/ciekawostki" element={<Ciekawostki />} />
+          </Route>
           <Route path="/sklep" element={<Sklep />} />
           <Route path="/sklep/produkt/:productId" element={<Sklep />} />
           <Route path="/puzzle-brief" element={<PuzzleBrief />} />
@@ -68,9 +126,10 @@ const App = () => (
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/emaile" element={<AdminEmails />} />
           <Route path="/admin/sklep" element={<AdminShop />} />
+          <Route path="/admin/zgloszenia" element={<AdminInquiries />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
+
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
