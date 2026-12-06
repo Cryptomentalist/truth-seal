@@ -15,6 +15,13 @@
       "when": 1796498436449,
       "tag": "0001_grant_founder_admin_on_confirm",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796564188127,
+      "tag": "0002_tighten_puzzle_brief_insert",
+      "breakpoints": true
     }
   ]
 }
