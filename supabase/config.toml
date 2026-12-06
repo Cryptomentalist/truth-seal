@@ -57,3 +57,6 @@ verify_jwt = false
 
 [functions.verify-archive-password]
 verify_jwt = false
+
+[functions.match-offer]
+verify_jwt = false

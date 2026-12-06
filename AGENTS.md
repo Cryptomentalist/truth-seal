@@ -4,3 +4,4 @@
 - GA4 loads only after analytics consent (src/site/consent.ts, Consent Mode v2 default denied in index.html). Why: GDPR.
 - Public forms post to the submit-inquiry function (service role insert, honeypot, per-email rate limit, idempotency key); inquiries table is admin-read only. Why: no anon table writes.
 - send-transactional-email has verify_jwt=false and checks the caller's bearer equals the service key (or a service_role JWT). Why: new non-JWT service keys were rejected by the gateway.
+- AI offer finder: src/site/OfferMatcher.tsx calls the public match-offer function (AI Gateway SDK, structured output, service list duplicated server-side). Why: prompts and key stay server-side; model can only pick real services.
