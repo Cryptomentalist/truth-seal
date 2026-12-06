@@ -59,19 +59,25 @@ Deno.serve(async (req) => {
     return json({ error: 'save_failed' }, 500)
   }
 
+  const sendEmail = async (body: Record<string, unknown>) => {
+    const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+    const res = await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/send-transactional-email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, apikey: key },
+      body: JSON.stringify(body),
+    })
+    if (res.ok) return { error: null }
+    return { error: { message: `[${res.status}] ${(await res.text()).slice(0, 300)}` } }
+  }
   const site = Deno.env.get('SITE_URL') ?? 'https://konstelacja.org'
-  const { error: nErr } = await db.functions.invoke('send-transactional-email', {
-    body: { templateName: 'inquiry-notification', recipientEmail: NOTIFY_TO, idempotencyKey: `inquiry-notify-${ins.id}`, templateData: { ...row, confirm_token: undefined } },
-  })
+  const { error: nErr } = await sendEmail({ templateName: 'inquiry-notification', recipientEmail: NOTIFY_TO, idempotencyKey: `inquiry-notify-${ins.id}`, templateData: { ...row, confirm_token: undefined } })
   await db.from('inquiries').update(nErr ? { notify_error: String(nErr.message ?? nErr).slice(0, 500) } : { notified_at: new Date().toISOString() }).eq('id', ins.id)
   if (nErr) console.error('notify failed', nErr)
 
   let confirmationSent = false
   if (confirmToken) {
     const confirmUrl = `${site}${lang === 'en' ? '/en' : ''}/potwierdz?token=${confirmToken}`
-    const { error: cErr } = await db.functions.invoke('send-transactional-email', {
-      body: { templateName: 'inquiry-confirm', recipientEmail: email, idempotencyKey: `inquiry-confirm-${ins.id}`, templateData: { name, lang, kind, confirmUrl } },
-    })
+    const { error: cErr } = await sendEmail({ templateName: 'inquiry-confirm', recipientEmail: email, idempotencyKey: `inquiry-confirm-${ins.id}`, templateData: { name, lang, kind, confirmUrl } })
     if (cErr) console.error('confirm email failed', cErr)
     confirmationSent = !cErr
   }
