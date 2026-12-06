@@ -14,10 +14,13 @@ export const useShopSettings = () => {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [prods, cats] = await Promise.all([
-        supabase.from("shop_product_settings").select("product_id, price, visible, sold_out"),
-        supabase.from("shop_category_settings").select("cat, visible"),
-      ]);
+      const { data } = await supabase.rpc("get_public_shop_settings");
+      const payload = (data ?? {}) as {
+        products?: ProductSetting[];
+        categories?: { cat: string; visible: boolean }[];
+      };
+      const prods = { data: payload.products ?? [] };
+      const cats = { data: payload.categories ?? [] };
       if (cancelled) return;
       const catMap: Record<string, boolean> = {};
       (cats.data ?? []).forEach((c) => {

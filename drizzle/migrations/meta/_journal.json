@@ -22,6 +22,13 @@
       "when": 1796564188127,
       "tag": "0002_tighten_puzzle_brief_insert",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796564281915,
+      "tag": "0003_shop_settings_public_function",
+      "breakpoints": true
     }
   ]
 }
