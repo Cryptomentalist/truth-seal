@@ -67,6 +67,7 @@ const SiteLayout = () => {
             <Link to={lp(lang, "/polityka-prywatnosci")} className="hover:underline">{en ? "Privacy policy" : "Polityka prywatności"}</Link>
             <Link to={lp(lang, "/polityka-cookies")} className="hover:underline">{en ? "Cookie policy" : "Polityka cookies"}</Link>
             <button onClick={openCookieSettings} className="text-left hover:underline">{en ? "Cookie settings" : "Ustawienia cookies"}</button>
+            <Link to="/admin/archiwum" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:underline" aria-label="Admin">🔒 Admin</Link>
           </div>
         </div>
         <p className="pb-8 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} {ORG.name} · {en ? "Created by" : "Autorka"}: Ada Margo Marglewska</p>
