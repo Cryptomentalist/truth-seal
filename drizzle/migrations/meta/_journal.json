@@ -29,6 +29,13 @@
       "when": 1796564281915,
       "tag": "0003_shop_settings_public_function",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796890163809,
+      "tag": "0004_founder_admin_gmail",
+      "breakpoints": true
     }
   ]
 }
