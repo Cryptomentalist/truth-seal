@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Link, Navigate, Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,19 +9,15 @@ import SEOHead from "@/components/SEOHead";
 
 const KEY = "archive_unlocked_for";
 
-/** Old site archive: requires a signed-in admin AND the archive password (checked by the backend). */
+/** Old site archive: requires the archive password (checked by the backend). */
 const ArchiveGate = () => {
-  const { session, isAdmin, loading } = useAdminAuth();
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem(KEY));
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (loading) return <p className="p-10 text-center text-muted-foreground">Ładowanie…</p>;
-  if (!session) return <Navigate to="/admin?next=/admin/archiwum" replace />;
-  if (!isAdmin) return <p className="p-10 text-center">Brak uprawnień administratora.</p>;
 
-  if (unlocked !== session.user.id) {
+  if (unlocked !== "1") {
     const submit = async (e: React.FormEvent) => {
       e.preventDefault();
       setBusy(true);
@@ -35,8 +30,8 @@ const ArchiveGate = () => {
         setError("Nieprawidłowe hasło.");
         return;
       }
-      sessionStorage.setItem(KEY, session.user.id);
-      setUnlocked(session.user.id);
+      sessionStorage.setItem(KEY, "1");
+      setUnlocked("1");
     };
     return (
       <main className="flex min-h-screen items-center justify-center bg-background px-4">
