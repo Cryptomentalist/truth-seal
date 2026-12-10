@@ -11,14 +11,16 @@ import { useAdminAuth } from "@/hooks/useAdminAuth";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
+  const nextParam = new URLSearchParams(window.location.search).get("next");
+  const next = nextParam?.startsWith("/admin") ? nextParam : "/admin/emaile";
   const { session } = useAdminAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (session) navigate("/admin/emaile", { replace: true });
-  }, [session, navigate]);
+    if (session) navigate(next, { replace: true });
+  }, [session, navigate, next]);
 
   const [mode, setMode] = useState<"login" | "signup">("login");
 
@@ -29,7 +31,7 @@ const AdminLogin = () => {
       const { error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/admin` },
+        options: { emailRedirectTo: `${window.location.origin}/admin?next=/admin/archiwum` },
       });
       setBusy(false);
       if (error) {
@@ -46,7 +48,7 @@ const AdminLogin = () => {
       toast.error(error.message);
       return;
     }
-    navigate("/admin/emaile", { replace: true });
+    navigate(next, { replace: true });
   };
 
 

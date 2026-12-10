@@ -19,7 +19,7 @@ const ArchiveGate = () => {
   const [error, setError] = useState<string | null>(null);
 
   if (loading) return <p className="p-10 text-center text-muted-foreground">Ładowanie…</p>;
-  if (!session) return <Navigate to="/admin" replace />;
+  if (!session) return <Navigate to="/admin?next=/admin/archiwum" replace />;
   if (!isAdmin) return <p className="p-10 text-center">Brak uprawnień administratora.</p>;
 
   if (unlocked !== session.user.id) {
