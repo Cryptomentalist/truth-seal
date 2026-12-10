@@ -48,7 +48,7 @@ export async function fetchDiscount(
     .select(
       "code, description, percent_off, amount_off, min_subtotal, free_shipping, active, starts_at, expires_at, max_redemptions, times_redeemed",
     )
-    .ilike("code", code)
+    .ilike("code", code.replace(/[\\%_]/g, (c) => "\\" + c))
     .maybeSingle();
   return (data as DiscountRow | null) ?? null;
 }
@@ -59,11 +59,12 @@ export function evaluateDiscount(
   subtotal: number,
 ): { ok: true; result: DiscountResult } | { ok: false; error: DiscountError; minSubtotal?: number } {
   if (!row) return { ok: false, error: "code_not_found" };
-  if (!row.active) return { ok: false, error: "code_inactive" };
+  // Unpublished codes look the same as unknown ones.
+  if (!row.active) return { ok: false, error: "code_not_found" };
 
   const now = Date.now();
   if (row.starts_at && new Date(row.starts_at).getTime() > now) {
-    return { ok: false, error: "code_not_started" };
+    return { ok: false, error: "code_not_found" };
   }
   if (row.expires_at && new Date(row.expires_at).getTime() < now) {
     return { ok: false, error: "code_expired" };

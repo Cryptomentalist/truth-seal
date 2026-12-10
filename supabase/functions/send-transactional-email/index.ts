@@ -52,11 +52,10 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   }
-  // Accept the project's service key (new non-JWT format) or a legacy service_role JWT.
+  // Only the project's own service key is accepted; decoded JWT claims are never trusted.
   const bearer = authHeader.slice('Bearer '.length).trim()
   const serviceKeyEnv = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-  const claims = parseJwtClaims(bearer)
-  const isServiceCaller = (serviceKeyEnv && bearer === serviceKeyEnv) || claims?.role === 'service_role'
+  const isServiceCaller = !!serviceKeyEnv && bearer === serviceKeyEnv
   if (!isServiceCaller) {
     return new Response(JSON.stringify({ error: 'Forbidden' }), {
       status: 403,
@@ -180,7 +179,7 @@ Deno.serve(async (req) => {
       status: 'suppressed',
     })
 
-    console.log('Email suppressed', { effectiveRecipient, templateName })
+    console.log('Email suppressed', { templateName })
     return new Response(
       JSON.stringify({ success: false, reason: 'email_suppressed' }),
       {
@@ -372,7 +371,7 @@ Deno.serve(async (req) => {
     })
   }
 
-  console.log('Transactional email enqueued', { templateName, effectiveRecipient })
+  console.log('Transactional email enqueued', { templateName })
 
   return new Response(
     JSON.stringify({ success: true, queued: true }),

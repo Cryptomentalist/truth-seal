@@ -2,7 +2,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
 import { findProduct, findVariant } from "../_shared/catalog.ts";
-import { isSuppressed, validEmail, validateAddress } from "../_shared/customer-validation.ts";
+import { validEmail, validateAddress } from "../_shared/customer-validation.ts";
 import { evaluateDiscount, fetchDiscount, normalizeCode } from "../_shared/discounts.ts";
 import { loadShopSettings } from "../_shared/shop-settings.ts";
 
@@ -127,9 +127,8 @@ Deno.serve(async (req) => {
   }
   const total = Math.round((subtotal - discount + shipping) * 100) / 100;
 
-  // Nie wysyłamy na adresy z listy wykluczeń (bounce/skarga/rezygnacja)
-  const suppressed = await isSuppressed(supabase, email);
-  if (suppressed) return json({ error: "email_suppressed" }, 400);
+  // Adresy z listy wykluczeń nie blokują zamówienia — wysyłka e-maili sama je pomija,
+  // więc odpowiedź nie zdradza, czy dany adres jest na liście.
 
   // Zakup jako gość jest dozwolony; gdy klient jest zalogowany, wiążemy
   // zamówienie z jego kontem (historia zamówień, faktury, pobrania).

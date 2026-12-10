@@ -36,8 +36,8 @@ Deno.serve(async (req) => {
 
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
 
-  const { data: existing } = await db.from('inquiries').select('id, confirm_token').eq('idempotency_key', key).maybeSingle()
-  if (existing) return json({ ok: true, duplicate: true, confirmationSent: needsConfirm })
+  const { count: dup } = await db.from('inquiries').select('id', { count: 'exact', head: true }).eq('idempotency_key', key)
+  if ((dup ?? 0) > 0) return json({ ok: true, notified: true, confirmationSent: needsConfirm })
 
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString()
   const { count } = await db.from('inquiries').select('id', { count: 'exact', head: true }).eq('email', email).gte('created_at', since)
@@ -54,7 +54,7 @@ Deno.serve(async (req) => {
   }
   const { data: ins, error: insErr } = await db.from('inquiries').insert(row).select('id').single()
   if (insErr) {
-    if (insErr.code === '23505') return json({ ok: true, duplicate: true, confirmationSent: needsConfirm })
+    if (insErr.code === '23505') return json({ ok: true, notified: true, confirmationSent: needsConfirm })
     console.error('insert failed', insErr)
     return json({ error: 'save_failed' }, 500)
   }

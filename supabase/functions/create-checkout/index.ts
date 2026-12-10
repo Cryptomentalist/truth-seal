@@ -1,3 +1,4 @@
+import { isAllowedReturnUrl } from "../_shared/return-url.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
@@ -5,7 +6,7 @@ import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
 
 const BodySchema = z.object({
   orderId: z.string().uuid(),
-  returnUrl: z.string().url().max(500),
+  returnUrl: z.string().url().max(500).refine(isAllowedReturnUrl, "returnUrl_not_allowed"),
   environment: z.enum(["sandbox", "live"]),
 });
 
@@ -43,6 +44,12 @@ Deno.serve(async (req) => {
     .maybeSingle();
 
   if (error || !order) return json({ error: "order_not_found" }, 404);
+  // An order tied to an account can only be paid by that account.
+  if (order.user_id) {
+    const bearer = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+    const { data: u } = await supabase.auth.getUser(bearer);
+    if (u?.user?.id !== order.user_id) return json({ error: "order_not_found" }, 404);
+  }
   if (["paid", "processing", "fulfilled", "shipped", "delivered", "completed"].includes(String(order.status))) {
     return json({ error: "order_already_paid" }, 409);
   }
@@ -179,6 +186,6 @@ Deno.serve(async (req) => {
     return json({ clientSecret: session.client_secret });
   } catch (e) {
     console.error("Stripe checkout session failed:", e);
-    return json({ error: "stripe_error", details: String(e).slice(0, 500) }, 500);
+    return json({ error: "stripe_error" }, 500);
   }
 });

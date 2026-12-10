@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
       .from("shop_orders")
       .update({ user_id: user.id, updated_at: new Date().toISOString() })
       .is("user_id", null)
-      .ilike("email", user.email)
+      .ilike("email", user.email.replace(/[\\%_]/g, (c) => "\\" + c))
       .select("id");
 
     if (error) {

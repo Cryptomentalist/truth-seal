@@ -1,3 +1,4 @@
+import { isAllowedReturnUrl } from "../_shared/return-url.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.23.8";
@@ -5,7 +6,7 @@ import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
 
 const BodySchema = z.object({
   priceId: z.enum(["klub_monthly", "klub_yearly"]),
-  returnUrl: z.string().url().max(500),
+  returnUrl: z.string().url().max(500).refine(isAllowedReturnUrl, "returnUrl_not_allowed"),
   environment: z.enum(["sandbox", "live"]),
 });
 

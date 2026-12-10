@@ -19,11 +19,25 @@ Deno.serve(async (req) => {
   const expected = Deno.env.get('ARCHIVE_PASSWORD')
   if (!expected) return json({ error: 'not_configured' }, 503)
 
-  let password = ''
-  try { password = String((await req.json())?.password ?? '') } catch { /* empty */ }
+  const enc = new TextEncoder()
+  const key = await crypto.subtle.importKey('raw', enc.encode('archive-token:' + expected), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  const sign = async (exp: string) => Array.from(new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(exp)))).map((b) => b.toString(16).padStart(2, '0')).join('')
+
+  let body: { password?: unknown; token?: unknown } = {}
+  try { body = (await req.json()) ?? {} } catch { /* empty */ }
+
+  // Re-check of an earlier unlock: token = "<expiry ms>.<hmac>", valid 12 hours.
+  if (typeof body.token === 'string' && body.token.length < 200) {
+    const [exp, mac] = body.token.split('.')
+    if (exp && mac && Number(exp) > Date.now() && (await safeEqual(mac, await sign(exp)))) return json({ ok: true })
+    return json({ error: 'invalid_token' }, 401)
+  }
+
+  const password = String(body.password ?? '')
   if (!password || password.length > 200 || !(await safeEqual(password, expected))) {
     await new Promise((r) => setTimeout(r, 600))
     return json({ error: 'wrong_password' }, 401)
   }
-  return json({ ok: true })
+  const exp = String(Date.now() + 12 * 60 * 60 * 1000)
+  return json({ ok: true, token: `${exp}.${await sign(exp)}` })
 })

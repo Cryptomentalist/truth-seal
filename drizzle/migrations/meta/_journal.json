@@ -36,6 +36,13 @@
       "when": 1796890163809,
       "tag": "0004_founder_admin_gmail",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796890734319,
+      "tag": "0005_has_role_self_only",
+      "breakpoints": true
     }
   ]
 }

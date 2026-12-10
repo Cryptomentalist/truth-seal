@@ -78,7 +78,7 @@ Deno.serve(async (req) => {
     if (paid) {
       const { data: signed, error: sErr } = await supabase.storage
         .from(DIGITAL_BUCKET)
-        .createSignedUrl(product.file, 60 * 60, { download: product.file.split("/").pop() });
+        .createSignedUrl(product.file, 60 * 5, { download: product.file.split("/").pop() });
       if (sErr) console.error("Digital signed URL failed:", sErr.message);
       url = signed?.signedUrl ?? null;
     }

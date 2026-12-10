@@ -55,7 +55,12 @@ Deno.serve(async (req) => {
     check_env: environment,
   });
   if (subErr) console.error("has_active_subscription failed:", subErr.message);
-  const memberAccess = subActive === true;
+  // Test (sandbox) memberships only unlock files for admins testing the shop.
+  let memberAccess = subActive === true;
+  if (memberAccess && environment === "sandbox") {
+    const { data: isAdmin } = await admin.rpc("has_role", { _user_id: userId, _role: "admin" });
+    memberAccess = isAdmin === true;
+  }
 
   // 2. Pojedyncze zakupy: opłacone zamówienia powiązane z kontem.
   const purchased = new Set<string>();
@@ -78,7 +83,7 @@ Deno.serve(async (req) => {
     if (source) {
       const { data: signed, error: sErr } = await admin.storage
         .from(DIGITAL_BUCKET)
-        .createSignedUrl(p.file, 60 * 60, { download: p.file.split("/").pop() });
+        .createSignedUrl(p.file, 60 * 5, { download: p.file.split("/").pop() });
       if (sErr) console.error("Signed URL failed:", sErr.message);
       url = signed?.signedUrl ?? null;
     }

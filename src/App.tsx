@@ -1,20 +1,21 @@
+import { lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import NewIndex from "./pages/NewIndex";
-import Projekty from "./pages/Projekty";
-import Oferta from "./pages/Oferta";
-import Innowacje from "./pages/Innowacje";
-import PiszaONas from "./pages/PiszaONas";
-import Ekosystem from "./pages/Ekosystem";
-import FAQ from "./pages/FAQ";
-import Grants from "./pages/Grants";
-import Misja from "./pages/Misja";
-import PlatformaERP from "./pages/PlatformaERP";
-import PolishAssets from "./pages/PolishAssets";
-import Ciekawostki from "./pages/Ciekawostki";
+const NewIndex = lazy(() => import("./pages/NewIndex"));
+const Projekty = lazy(() => import("./pages/Projekty"));
+const Oferta = lazy(() => import("./pages/Oferta"));
+const Innowacje = lazy(() => import("./pages/Innowacje"));
+const PiszaONas = lazy(() => import("./pages/PiszaONas"));
+const Ekosystem = lazy(() => import("./pages/Ekosystem"));
+const FAQ = lazy(() => import("./pages/FAQ"));
+const Grants = lazy(() => import("./pages/Grants"));
+const Misja = lazy(() => import("./pages/Misja"));
+const PlatformaERP = lazy(() => import("./pages/PlatformaERP"));
+const PolishAssets = lazy(() => import("./pages/PolishAssets"));
+const Ciekawostki = lazy(() => import("./pages/Ciekawostki"));
 import Sklep from "./pages/Sklep";
 import Konto from "./pages/Konto";
 import KontoZamowienia from "./pages/KontoZamowienia";
@@ -43,7 +44,7 @@ import CookiesPage from "./site/pages/CookiesPage";
 import NotFoundPage from "./site/pages/NotFoundPage";
 import ConfirmPage from "./site/pages/ConfirmPage";
 import ArchiveGate from "./pages/archive/ArchiveGate";
-import ArchiveIndex from "./pages/archive/ArchiveIndex";
+const ArchiveIndex = lazy(() => import("./pages/archive/ArchiveIndex"));
 
 const sitePages = [
   ["oferta", OfferPage],
