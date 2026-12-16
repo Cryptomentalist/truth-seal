@@ -26,8 +26,8 @@ const Hero = ({ lang }: { lang: Lang }) => {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--background)/0.85)_0%,hsl(var(--background)/0.35)_55%,transparent_100%)]" />
       <div className="relative mx-auto max-w-3xl">
         <Signet className="mx-auto h-16 w-16 text-primary" />
-        <h1 className="mt-8 break-words text-5xl leading-none tracking-[0.3em] sm:text-7xl" style={{ marginRight: "-0.3em" }}>GAWA</h1>
-        <p className="mt-3 text-xs tracking-[0.7em] text-muted-foreground" style={{ marginRight: "-0.7em" }}>CLUB</p>
+        <h1 className="mt-8 break-words text-5xl leading-none tracking-[0.3em] sm:text-7xl" style={{ paddingLeft: "0.3em" }}>GAWA</h1>
+        <p className="mt-3 text-xs tracking-[0.7em] text-muted-foreground" style={{ paddingLeft: "0.7em" }}>CLUB</p>
         <p className="gawa-serif mt-8 text-xl text-primary sm:text-2xl">Gentlemen’s Agreement. Women’s Alliance.</p>
         <p className="gawa-serif mx-auto mt-8 max-w-2xl break-words text-3xl italic leading-tight sm:text-5xl">
           {en ? "What if you could learn from a thousand lives?" : "A gdyby można było czerpać z doświadczeń tysiąca istnień?"}

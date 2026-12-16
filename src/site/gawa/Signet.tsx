@@ -13,7 +13,7 @@ const BIG = new Set([0, 3, 5, 9]);
 
 export const Signet = ({ className = "h-12 w-12" }: { className?: string }) => (
   <svg viewBox="0 0 100 100" className={className} aria-hidden="true" focusable="false">
-    <polyline points={PTS.map((p) => p.join(",")).join(" ")} fill="none" stroke="currentColor" strokeWidth="0.8" opacity="0.55" />
+    <polyline points={PTS.map((p) => p.join(",")).join(" ")} fill="none" stroke="currentColor" strokeWidth="1" opacity="0.7" />
     {PTS.map(([x, y], i) => (
       <circle key={i} cx={x} cy={y} r={BIG.has(i) ? 3.4 : 1.8} fill="currentColor" />
     ))}
@@ -22,8 +22,8 @@ export const Signet = ({ className = "h-12 w-12" }: { className?: string }) => (
 
 export const Wordmark = ({ small }: { small?: boolean }) => (
   <span className="inline-flex flex-col items-center leading-none">
-    <span className={`gawa-serif font-medium tracking-[0.45em] ${small ? "text-xl" : "text-3xl"}`} style={{ marginRight: "-0.45em" }}>GAWA</span>
-    <span className={`mt-1.5 tracking-[0.6em] text-muted-foreground ${small ? "text-[8px]" : "text-[10px]"}`} style={{ marginRight: "-0.6em" }}>CLUB</span>
+    <span className={`gawa-serif font-medium tracking-[0.45em] ${small ? "text-xl" : "text-3xl"}`} style={{ paddingLeft: "0.45em" }}>GAWA</span>
+    <span className={`mt-1.5 tracking-[0.6em] text-muted-foreground ${small ? "text-[8px]" : "text-[10px]"}`} style={{ paddingLeft: "0.6em" }}>CLUB</span>
   </span>
 );
 
