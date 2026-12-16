@@ -27,12 +27,17 @@ export const Hero = () => {
             ? "Training, mentoring and workshops that open access to quality education (SDG 4) and strengthen gender equality in business (SDG 5)."
             : "Szkolenia, mentoring i warsztaty, które poszerzają dostęp do dobrej edukacji (SDG 4) i wzmacniają równość płci w biznesie (SDG 5)."}
         </p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg" className="rounded-full whitespace-normal">
-            <a href={ORG.wob} target="_blank" rel="noopener noreferrer">{en ? "Join WomenOnBoards" : "Dołącz do WomenOnBoards"}</a>
-          </Button>
+        <div className="mt-8 flex flex-col items-center gap-3">
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg" className="rounded-full whitespace-normal">
+              <a href={ORG.wob} target="_blank" rel="noopener noreferrer">{en ? "Join WomenOnBoards" : "Dołącz do WomenOnBoards"}</a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full whitespace-normal">
+              <Link to={lp(lang, "/oferta")}>{en ? "See our services" : "Zobacz ofertę"}</Link>
+            </Button>
+          </div>
           <Button asChild size="lg" variant="outline" className="rounded-full whitespace-normal">
-            <Link to={lp(lang, "/oferta")}>{en ? "See our services" : "Zobacz ofertę"}</Link>
+            <Link to={lp(lang, "/projekty")}>{en ? "Our projects" : "Nasze projekty"}</Link>
           </Button>
         </div>
       </div>

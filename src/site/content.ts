@@ -23,6 +23,18 @@ export const NAV = [
   { path: "/kontakt", pl: "Kontakt", en: "Contact" },
 ];
 
+export const PROJECT_LINKS = [
+  { name: "Superko.pl", url: "https://superko.pl" },
+  { name: "WomenOnBoards.app", url: "https://womenonboards.app" },
+  { name: "Chronologic.life", url: "https://chronologic.life" },
+  { name: "Genobiz.biz", url: "https://genobiz.biz" },
+  { name: "Fractal88.com", url: "https://fractal88.com" },
+  { name: "Bisnon-fellowship.com", url: "https://bisnon-fellowship.com" },
+  { name: "Bjorg-tech.com", url: "https://bjorg-tech.com" },
+  { name: "Homopredictus.com", url: "https://homopredictus.com" },
+  { name: "17Goals.app", url: "https://17goals.app" },
+];
+
 export const SERVICES = [
   {
     id: "konsultacja",
