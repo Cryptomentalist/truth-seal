@@ -33,6 +33,7 @@ export const PROJECT_LINKS = [
   { name: "Bjorg-tech.com", url: "https://bjorg-tech.com" },
   { name: "Homopredictus.com", url: "https://homopredictus.com" },
   { name: "17Goals.app", url: "https://17goals.app" },
+  { name: "Feelantrop.com", url: "https://feelantrop.com" },
 ];
 
 export const SERVICES = [
