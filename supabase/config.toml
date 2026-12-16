@@ -60,3 +60,6 @@ verify_jwt = false
 
 [functions.match-offer]
 verify_jwt = false
+
+[functions.gawa-plans]
+verify_jwt = false

@@ -50,6 +50,13 @@
       "when": 1797416433856,
       "tag": "0006_gawa_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797417673737,
+      "tag": "0007_klub_subscription_excludes_gawa",
+      "breakpoints": true
     }
   ]
 }

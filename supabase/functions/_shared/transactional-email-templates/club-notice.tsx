@@ -22,6 +22,8 @@ interface Props {
   /** Data, do której dostęp pozostaje aktywny (format lokalny, np. 12.08.2026). */
   accessUntil?: string
   actionUrl?: string
+  /** 'gawa' switches the wording to GAWA Club membership. */
+  club?: string
 }
 
 const isEn = (lang?: string) => (lang || 'pl').toLowerCase().startsWith('en')
@@ -77,6 +79,25 @@ const COPY: Record<ClubVariant, { pl: { h: string; p: string; cta: string }; en:
   },
 }
 
+const GAWA_COPY: typeof COPY = {
+  welcome: {
+    pl: { h: 'Witamy w GAWA Club', p: 'Twoje członkostwo jest aktywne. Karta członkowska i wejście do klubu już na Ciebie czekają.', cta: 'Wejdź do klubu' },
+    en: { h: 'Welcome to GAWA Club', p: 'Your membership is active. Your membership card and the way into the club are waiting for you.', cta: 'Enter the club' },
+  },
+  payment_failed: {
+    pl: { h: 'Nie udało się odnowić członkostwa', p: 'Bank odrzucił płatność odnowieniową. Zaktualizuj metodę płatności — spróbujemy jeszcze kilka razy, zanim członkostwo wygaśnie.', cta: 'Zaktualizuj płatność' },
+    en: { h: 'We could not renew your membership', p: 'Your bank declined the renewal payment. Please update your payment method — we will retry a few more times before your membership lapses.', cta: 'Update payment method' },
+  },
+  canceled: {
+    pl: { h: 'Członkostwo nie zostanie odnowione', p: 'Członkostwo nie odnowi się automatycznie. Dostęp do klubu pozostaje aktywny do końca opłaconego okresu.', cta: 'Wróć do klubu' },
+    en: { h: 'Your membership will not renew', p: 'Your membership will not renew automatically. Access to the club stays active until the end of the period you have paid for.', cta: 'Back to the club' },
+  },
+  expired: {
+    pl: { h: 'Członkostwo w GAWA Club wygasło', p: 'Opłacony okres dobiegł końca. Twój numer członkowski pozostaje zachowany — możesz wrócić w dowolnym momencie.', cta: 'Odnów członkostwo' },
+    en: { h: 'Your GAWA Club membership has ended', p: 'The paid period has ended. Your membership number is kept for you — you may return at any time.', cta: 'Renew membership' },
+  },
+}
+
 const SUBJECT: Record<ClubVariant, { pl: string; en: string }> = {
   welcome: { pl: 'Witamy w Klubie Konstelacji', en: 'Welcome to the Konstelacja Club' },
   payment_failed: { pl: 'Płatność za Klub nie przeszła', en: 'Club payment failed' },
@@ -84,17 +105,21 @@ const SUBJECT: Record<ClubVariant, { pl: string; en: string }> = {
   expired: { pl: 'Dostęp do Klubu wygasł', en: 'Club access expired' },
 }
 
-const Email = ({ name, lang, variant = 'welcome', accessUntil, actionUrl }: Props) => {
+const Email = ({ name, lang, variant = 'welcome', accessUntil, actionUrl, club }: Props) => {
   const en = isEn(lang)
-  const copy = (COPY[variant] ?? COPY.welcome)[en ? 'en' : 'pl']
-  const greeting = name ? (en ? `Hi ${name},` : `Cześć ${name},`) : en ? 'Hi,' : 'Cześć,'
+  const gawa = club === 'gawa'
+  const set = gawa ? GAWA_COPY : COPY
+  const copy = (set[variant] ?? set.welcome)[en ? 'en' : 'pl']
+  const greeting = gawa
+    ? name ? (en ? `Dear ${name},` : `Dzień dobry, ${name},`) : en ? 'Good day,' : 'Dzień dobry,'
+    : name ? (en ? `Hi ${name},` : `Cześć ${name},`) : en ? 'Hi,' : 'Cześć,'
   return (
     <Html lang={en ? 'en' : 'pl'} dir="ltr">
       <Head />
       <Preview>{copy.h}</Preview>
       <Body style={main}>
         <Container style={container}>
-          <Text style={brand}>Konstelacja.org</Text>
+          <Text style={brand}>{gawa ? 'GAWA Club' : 'Konstelacja.org'}</Text>
           <Heading style={h1}>{copy.h}</Heading>
           <Text style={text}>{greeting}</Text>
           <Text style={text}>{copy.p}</Text>
@@ -125,6 +150,7 @@ export const template = {
   component: Email,
   subject: (data: Props) => {
     const v = (data?.variant ?? 'welcome') as ClubVariant
+    if (data?.club === 'gawa') return (GAWA_COPY[v] ?? GAWA_COPY.welcome)[isEn(data?.lang) ? 'en' : 'pl'].h
     const s = SUBJECT[v] ?? SUBJECT.welcome
     return `${isEn(data?.lang) ? s.en : s.pl} — Konstelacja.org`
   },

@@ -4,7 +4,7 @@ import { FunctionsHttpError } from "@supabase/supabase-js";
 import { getStripe, getStripeEnvironment } from "@/lib/stripe";
 
 interface Props {
-  priceId: "klub_monthly" | "klub_yearly";
+  priceId: "klub_monthly" | "klub_yearly" | `gawa_${string}_${"monthly" | "yearly"}`;
   returnUrl: string;
 }
 

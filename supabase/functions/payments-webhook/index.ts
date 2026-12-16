@@ -325,9 +325,24 @@ async function clubMail(
   variant: "welcome" | "payment_failed" | "canceled" | "expired",
   idempotencyKey: string,
   extra: Record<string, unknown> = {},
+  priceId?: string | null,
 ) {
   const contact = await memberContact(userId);
   if (!contact) return;
+  // GAWA Club membership shares the subscriptions table but has its own wording and pages.
+  if (isGawa(priceId)) {
+    const { data: app } = await getSupabase()
+      .from("gawa_applications").select("lang").eq("user_id", userId).maybeSingle();
+    await sendMail("club-notice", contact.email, idempotencyKey, {
+      name: contact.name,
+      lang: app?.lang === "en" ? "en" : "pl",
+      variant,
+      club: "gawa",
+      actionUrl: `${SITE_URL}${app?.lang === "en" ? "/en" : ""}/gawa-club/czlonkostwo`,
+      ...extra,
+    });
+    return;
+  }
   await sendMail("club-notice", contact.email, idempotencyKey, {
     name: contact.name,
     lang: "pl",
@@ -336,6 +351,8 @@ async function clubMail(
     ...extra,
   });
 }
+
+const isGawa = (priceId?: string | null) => typeof priceId === "string" && priceId.startsWith("gawa_");
 
 
 
@@ -377,7 +394,7 @@ async function upsertSubscription(sub: any, env: StripeEnv) {
     const row = subRow(sub, env);
     await clubMail(userId, "welcome", `club-welcome-${sub.id}`, {
       accessUntil: dateLabel(row.current_period_end),
-    });
+    }, row.price_id);
   }
 }
 
@@ -412,7 +429,7 @@ async function updateSubscription(sub: any, env: StripeEnv) {
   if (row.cancel_at_period_end && !prev?.cancel_at_period_end) {
     await clubMail(userId as string, "canceled", `club-canceled-${sub.id}-${row.current_period_end}`, {
       accessUntil: dateLabel(row.current_period_end),
-    });
+    }, row.price_id);
   }
 }
 
@@ -424,14 +441,14 @@ async function handleInvoiceFailed(invoice: any, env: StripeEnv) {
   if (!subId) return;
   const { data } = await getSupabase()
     .from("subscriptions")
-    .select("user_id, current_period_end")
+    .select("user_id, current_period_end, price_id")
     .eq("stripe_subscription_id", subId)
     .eq("environment", env)
     .maybeSingle();
   if (!data?.user_id) return;
   await clubMail(data.user_id as string, "payment_failed", `club-dunning-${invoice?.id}`, {
     accessUntil: dateLabel(data.current_period_end as string | null),
-  });
+  }, data.price_id as string | null);
 }
 
 
@@ -446,7 +463,7 @@ async function cancelSubscription(sub: any, env: StripeEnv) {
     .update({ status: "canceled", updated_at: new Date().toISOString() })
     .eq("stripe_subscription_id", sub.id)
     .eq("environment", env)
-    .select("user_id, current_period_end")
+    .select("user_id, current_period_end, price_id")
     .maybeSingle();
   if (error) {
     console.error("Subscription cancel failed:", error.message);
@@ -461,6 +478,7 @@ async function cancelSubscription(sub: any, env: StripeEnv) {
     expired ? "expired" : "canceled",
     `club-${expired ? "expired" : "canceled"}-${sub.id}`,
     { accessUntil: expired ? undefined : dateLabel(endsAt) },
+    data?.price_id as string | null,
   );
 }
 
@@ -542,9 +560,9 @@ async function handleInvoicePaid(invoice: any, env: StripeEnv) {
   const line = invoice?.lines?.data?.[0];
   const periodStart = line?.period?.start ? new Date(line.period.start * 1000).toISOString() : null;
   const periodEnd = line?.period?.end ? new Date(line.period.end * 1000).toISOString() : null;
-  const planLabel = sub.price_id === "klub_yearly"
-    ? "Klub Konstelacji — plan roczny"
-    : "Klub Konstelacji — plan miesięczny";
+  const yearly = String(sub.price_id).endsWith("_yearly");
+  const gawaPlan = ({ member: "Member", circle: "Private Circle", patron: "Patron", legacy: "Legacy" } as Record<string, string>)[String(sub.price_id).split("_")[1]] ?? "Member";
+  const planLabel = `${isGawa(sub.price_id) ? `GAWA Club — członkostwo ${gawaPlan}` : "Klub Konstelacji"} — plan ${yearly ? "roczny" : "miesięczny"}`;
 
   const { error } = await getSupabase().functions.invoke("generate-club-invoice", {
     body: {

@@ -21,7 +21,8 @@ export function isSubscriptionActive(sub: SubscriptionRow | null): boolean {
   return false;
 }
 
-export function useSubscription() {
+/** `family` picks which membership to read: the Konstelacja library club or GAWA Club. */
+export function useSubscription(family: "klub" | "gawa" = "klub") {
   const [session, setSession] = useState<Session | null>(null);
   const [subscription, setSubscription] = useState<SubscriptionRow | null>(null);
   const [loading, setLoading] = useState(true);
@@ -37,12 +38,13 @@ export function useSubscription() {
       .select("id, price_id, status, current_period_end, cancel_at_period_end")
       .eq("user_id", userId)
       .eq("environment", getStripeEnvironment())
+      .like("price_id", `${family}_%`)
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
     setSubscription((data as SubscriptionRow | null) ?? null);
     setLoading(false);
-  }, []);
+  }, [family]);
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
@@ -68,7 +70,7 @@ export function useSubscription() {
     if (!session) return;
     const userId = session.user.id;
     const channel = supabase
-      .channel("subscriptions-changes")
+      .channel(`subscriptions-changes-${family}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "subscriptions", filter: `user_id=eq.${userId}` },
@@ -78,7 +80,7 @@ export function useSubscription() {
     return () => {
       void supabase.removeChannel(channel);
     };
-  }, [session, load]);
+  }, [session, load, family]);
 
   return {
     session,

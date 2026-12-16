@@ -6,7 +6,7 @@ import GawaShell, { useGawaDay } from "../gawa/Shell";
 import Constellation from "../gawa/Constellation";
 import { MemberCard, Signet, Wordmark } from "../gawa/Signet";
 import {
-  CREED, CYCLE, FINALE, FOUNDER, GAWA_APPLY_PATH, LETTERS, MANIFESTO, MEANINGS, MODULES, MOTTO, PILLARS, SAMPLE_THOUGHT, SEO, STEPS, THOUGHTS, TRIAD,
+  CREED, CYCLE, FINALE, FOUNDER, GAWA_APPLY_PATH, GAWA_MEMBER_PATH, LETTERS, MANIFESTO, MEANINGS, MODULES, MOTTO, PILLARS, SAMPLE_THOUGHT, SEO, STEPS, THOUGHTS, TRIAD,
 } from "../gawa/content";
 
 const Hero = ({ lang }: { lang: Lang }) => {
@@ -38,7 +38,7 @@ const Hero = ({ lang }: { lang: Lang }) => {
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#filozofia" className="gawa-btn w-full sm:w-auto">{en ? "Explore the Collective" : "Poznaj społeczność"}</a>
           <Link to={lp(lang, GAWA_APPLY_PATH)} className="gawa-btn gawa-btn-solid w-full sm:w-auto">{en ? "Apply for Membership" : "Aplikuj do klubu"}</Link>
-          <Link to={lp(lang, GAWA_APPLY_PATH)} className="gawa-btn w-full sm:w-auto">{en ? "Enter the Club" : "Wejdź do klubu"}</Link>
+          <Link to={lp(lang, GAWA_MEMBER_PATH)} className="gawa-btn w-full sm:w-auto">{en ? "Enter the Club" : "Wejdź do klubu"}</Link>
         </div>
         <p key={thought} className="gawa-serif mt-12 min-h-[2rem] gawa-fade text-lg italic text-primary/90" aria-hidden="true">
           {THOUGHTS[thought][lang]}

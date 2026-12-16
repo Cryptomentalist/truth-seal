@@ -5,7 +5,8 @@ import { z } from "npm:zod@3.23.8";
 import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
 
 const BodySchema = z.object({
-  priceId: z.enum(["klub_monthly", "klub_yearly"]),
+  // gawa_<plan>_<period>: a plan becomes buyable once its price exists at the payment provider.
+  priceId: z.enum(["klub_monthly", "klub_yearly", "gawa_member_monthly", "gawa_member_yearly", "gawa_circle_monthly", "gawa_circle_yearly", "gawa_patron_monthly", "gawa_patron_yearly", "gawa_legacy_monthly", "gawa_legacy_yearly"]),
   returnUrl: z.string().url().max(500).refine(isAllowedReturnUrl, "returnUrl_not_allowed"),
   environment: z.enum(["sandbox", "live"]),
 });
@@ -75,12 +76,43 @@ Deno.serve(async (req) => {
   if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400);
   const { priceId, returnUrl, environment } = parsed.data;
 
-  // Aktywny członek nie może kupić drugiego planu — kieruje go portal dostawcy płatności.
-  const { data: alreadyActive } = await supabase.rpc("has_active_subscription", {
-    user_uuid: String(claims.sub),
-    check_env: environment,
+  const userId = String(claims.sub);
+  const family = priceId.startsWith("gawa_") ? "gawa" : "klub";
+  const admin = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    { auth: { persistSession: false } },
+  );
+
+  // GAWA Club: only an applicant approved by a person may pay for membership.
+  if (family === "gawa") {
+    const { data: app, error: appErr } = await admin
+      .from("gawa_applications").select("status").eq("user_id", userId).maybeSingle();
+    if (appErr) {
+      console.error("gawa application lookup failed:", appErr.message);
+      return json({ error: "checkout_failed" }, 500);
+    }
+    if (app?.status !== "approved") return json({ error: "not_approved" }, 403);
+  }
+
+  // An active member cannot buy the same membership twice; changes go through the billing portal.
+  const { data: subs, error: subsErr } = await admin
+    .from("subscriptions")
+    .select("status, current_period_end")
+    .eq("user_id", userId)
+    .eq("environment", environment)
+    .like("price_id", `${family}_%`);
+  if (subsErr) {
+    console.error("subscription lookup failed:", subsErr.message);
+    return json({ error: "checkout_failed" }, 500);
+  }
+  const now = Date.now();
+  const alreadyActive = (subs ?? []).some((r) => {
+    const end = r.current_period_end ? new Date(r.current_period_end).getTime() : null;
+    if (["active", "trialing", "past_due"].includes(r.status)) return end === null || end > now;
+    return r.status === "canceled" && end !== null && end > now;
   });
-  if (alreadyActive === true) return json({ error: "already_subscribed" }, 409);
+  if (alreadyActive) return json({ error: "already_subscribed" }, 409);
 
   try {
     const stripe = createStripeClient(environment as StripeEnv);
@@ -89,7 +121,6 @@ Deno.serve(async (req) => {
     if (!prices.data.length) return json({ error: "price_not_found" }, 404);
     const price = prices.data[0];
 
-    const userId = String(claims.sub);
     const email = typeof claims.email === "string" ? claims.email : undefined;
     const customerId = await resolveCustomer(stripe, { email, userId });
 
@@ -106,6 +137,6 @@ Deno.serve(async (req) => {
     return json({ clientSecret: session.client_secret });
   } catch (e) {
     console.error("create-subscription-checkout failed:", e);
-    return json({ error: e instanceof Error ? e.message : "checkout_failed" }, 500);
+    return json({ error: "checkout_failed" }, 500);
   }
 });

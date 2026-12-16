@@ -4,6 +4,7 @@ export type L = { pl: string; en: string };
 
 export const GAWA_PATH = "/gawa-club";
 export const GAWA_APPLY_PATH = "/gawa-club/aplikacja";
+export const GAWA_MEMBER_PATH = "/gawa-club/czlonkostwo";
 
 export const LETTERS = [
   { letter: "G", first: "Gentlemen’s", second: "Global" },
@@ -332,3 +333,21 @@ export const FINALE = {
     { pl: "Pozostaw po sobie dziedzictwo.", en: "Leave a legacy." },
   ] as L[],
 };
+
+/** Paid plans; a plan is offered once its prices exist at the payment provider. */
+export const GAWA_PLANS: { key: "member" | "circle" | "patron" | "legacy"; name: string; text: L }[] = [
+  { key: "member", name: "Member", text: { pl: "Pełne członkostwo w klubie.", en: "Full membership of the club." } },
+  { key: "circle", name: "Private Circle", text: { pl: "Członkostwo z udziałem w moderowanych kręgach doradczych.", en: "Membership with a place in moderated advisory circles." } },
+  { key: "patron", name: "Patron", text: { pl: "Członkostwo połączone ze wspieraniem filantropii intelektualnej.", en: "Membership that also supports intellectual philanthropy." } },
+  { key: "legacy", name: "Legacy", text: { pl: "Członkostwo z rozszerzonym cyfrowym dziedzictwem.", en: "Membership with extended digital legacy." } },
+];
+export type GawaPriceId = `gawa_${(typeof GAWA_PLANS)[number]["key"]}_${"monthly" | "yearly"}`;
+
+/** Members are asked — not charged — to give 1.5% of their income tax to the foundation. */
+export const TAX_GIFT = { krs: "0000270261", goal: "KONSTELACJA ORG 24177" };
+
+export type GawaAccess = "apply" | "waiting" | "pay" | "member";
+
+/** The club opens only to a person who was approved by the team and whose membership is paid. */
+export const gawaAccess = (status: Status | null, paid: boolean): GawaAccess =>
+  !status || status === "draft" ? "apply" : status !== "approved" ? "waiting" : paid ? "member" : "pay";
