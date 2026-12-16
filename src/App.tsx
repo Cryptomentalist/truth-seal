@@ -36,6 +36,7 @@ import OfferPage from "./site/pages/OfferPage";
 import WobPage from "./site/pages/WobPage";
 import PortalPage from "./site/pages/PortalPage";
 import AboutPage from "./site/pages/AboutPage";
+import ProjectsPage from "./site/pages/ProjectsPage";
 import PressPage from "./site/pages/PressPage";
 import DocumentsPage from "./site/pages/DocumentsPage";
 import ContactPage from "./site/pages/ContactPage";
@@ -48,6 +49,7 @@ const ArchiveIndex = lazy(() => import("./pages/archive/ArchiveIndex"));
 
 const sitePages = [
   ["oferta", OfferPage],
+  ["projekty", ProjectsPage],
   ["womenonboards", WobPage],
   ["portal", PortalPage],
   ["o-fundacji", AboutPage],
@@ -62,7 +64,6 @@ const sitePages = [
 
 // Old public addresses → closest page of the new site.
 const legacyRedirects: Record<string, string> = {
-  projekty: "/o-fundacji",
   innowacje: "/o-fundacji",
   ekosystem: "/o-fundacji",
   misja: "/o-fundacji",

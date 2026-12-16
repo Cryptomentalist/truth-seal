@@ -16,6 +16,7 @@ export const ORG = {
 export const NAV = [
   { path: "/womenonboards", pl: "WomenOnBoards", en: "WomenOnBoards" },
   { path: "/oferta", pl: "Oferta", en: "Services" },
+  { path: "/projekty", pl: "Projekty", en: "Projects" },
   { path: "/o-fundacji", pl: "O fundacji", en: "About" },
   { path: "/pisza-o-nas", pl: "Piszą o nas", en: "In the Media" },
   { path: "/kontakt", pl: "Kontakt", en: "Contact" },

@@ -32,17 +32,17 @@ const SiteLayout = () => {
             <img src={logo} alt="Logo Fundacji Konstelacja.org" className="h-9 w-9 rounded-full object-cover" />
             <span className="font-semibold tracking-tight">Konstelacja.org</span>
           </Link>
-          <nav className="hidden items-center gap-7 md:flex">{links}</nav>
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-7">{links}</nav>
           <div className="flex items-center gap-3">
             <Link to={otherLangPath(pathname)} hrefLang={en ? "pl" : "en"} className="rounded-full border border-border px-3 py-1 text-xs font-semibold">
               {en ? "PL" : "EN"}
             </Link>
-            <button className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label={en ? "Menu" : "Menu"} aria-expanded={open}>
+            <button className="lg:hidden" onClick={() => setOpen((o) => !o)} aria-label={en ? "Menu" : "Menu"} aria-expanded={open}>
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
-        {open && <nav className="flex flex-col gap-4 border-t border-border px-5 py-5 md:hidden">{links}</nav>}
+        {open && <nav className="flex flex-col gap-4 border-t border-border px-5 py-5 lg:hidden">{links}</nav>}
       </header>
 
       <main className="flex-1">

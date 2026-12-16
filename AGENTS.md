@@ -1,5 +1,6 @@
 
 - New public site lives in src/site/ (layout, sections, pages); routes PL at /<slug>, EN at /en/<slug>. Why: one component per page serves both languages.
+- Public projects page reuses the WomenOnBoards and portal sections, separate from archive pages. Why: keep public project information consistent without exposing the private archive.
 - Old site pages stay in src/pages and render only under /admin/archiwum/* behind ArchiveGate (password only, checked by verify-archive-password; owner chose no login). Why: owner-only archive.
 - GA4 loads only after analytics consent (src/site/consent.ts, Consent Mode v2 default denied in index.html). Why: GDPR.
 - Public forms post to the submit-inquiry function (service role insert, honeypot, per-email rate limit, idempotency key); inquiries table is admin-read only. Why: no anon table writes.
