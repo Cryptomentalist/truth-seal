@@ -233,7 +233,7 @@ const GawaMemberPage = () => {
         </p>
         <ul className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-border bg-border text-left sm:grid-cols-2">
           {MODULES.map((m) => (
-            <li key={m.name} className="bg-card p-6">
+            <li key={m.name} className="bg-card p-6 sm:last:odd:col-span-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="break-words text-xl">{m.name}</h2>
                 <span className="text-[10px] uppercase tracking-[0.25em] text-primary">Coming Soon</span>

@@ -282,7 +282,86 @@ export const MODULES: { name: string; text: L }[] = [
   { name: "Golden Thoughts", text: { pl: "Kolekcja najcenniejszych refleksji w formie numerowanych kart.", en: "A collection of the most valuable reflections as numbered cards." } },
   { name: "Intellectual Philanthropy", text: { pl: "Twoje doświadczenie. Czyjś przełom.", en: "Your experience. Someone else’s breakthrough." } },
   { name: "Digital Legacy", text: { pl: "Prywatna księga życia: lekcje, decyzje, wartości i przesłanie dla przyszłych pokoleń.", en: "A private book of life: lessons, decisions, values and a message to future generations." } },
+  { name: "GAWA Venture Discovery", text: { pl: "Od rozmowy do powstania przedsiębiorstwa: prywatne propozycje współpracy wynikające z rozmów klubowych — tylko za zgodą uczestników.", en: "From conversation to creation: private proposals for cooperation that grow out of club conversations — only with participants’ consent." } },
 ];
+
+/** The owner's ecosystem model (16 Dec 2026): how GAWA Club feeds the LOVE AI Venture Integrator. */
+export const ECOSYSTEM = {
+  lead: {
+    pl: "GAWA Club to społeczny i intelektualny fundament LOVE AI Venture Integrator — miejsce, w którym zaufanie i wymiana doświadczeń stają się początkiem wspólnych przedsięwzięć.",
+    en: "GAWA Club is the social and intellectual foundation of the LOVE AI Venture Integrator — the place where trust and shared experience become the beginning of joint ventures.",
+  },
+  branches: [
+    { name: "GAWA Club", gives: [{ pl: "Zbiorowa inteligencja", en: "Collective intelligence" }, { pl: "Zbiorowa świadomość", en: "Collective consciousness" }] },
+    { name: "GenoBiz™", gives: [{ pl: "Komplementarność zasobów", en: "Complementary resources" }] },
+    { name: "MetaPortfolio", gives: [{ pl: "Kapitał i technologie", en: "Capital and technologies" }] },
+  ] as { name: string; gives: L[] }[],
+  flow: [
+    { pl: "Synergy Lab", en: "Synergy Lab" },
+    { pl: "Nowe przedsięwzięcia", en: "New ventures" },
+    { pl: "Resilience & Self-Sufficiency", en: "Resilience & Self-Sufficiency" },
+    { pl: "Dziedzictwo i filantropia", en: "Legacy and philanthropy" },
+  ] as L[],
+  loop: { pl: "Dziedzictwo wraca do GAWA Club i zaczyna kolejny obieg.", en: "Legacy returns to GAWA Club and begins the next cycle." },
+  members: [
+    { who: { pl: "Wynalazczyni", en: "Inventor" }, brings: { pl: "Technologia", en: "Technology" } },
+    { who: { pl: "Inwestor", en: "Investor" }, brings: { pl: "Kapitał", en: "Capital" } },
+    { who: { pl: "Przedsiębiorca", en: "Entrepreneur" }, brings: { pl: "Infrastruktura produkcyjna", en: "Production infrastructure" } },
+    { who: { pl: "Naukowiec", en: "Scientist" }, brings: { pl: "Zaplecze badawcze", en: "Research facilities" } },
+    { who: { pl: "Dystrybutor", en: "Distributor" }, brings: { pl: "Dostęp do rynku", en: "Access to the market" } },
+    { who: { pl: "Intraprzedsiębiorczyni", en: "Intrapreneur" }, brings: { pl: "Model biznesowy i komercjalizacja", en: "Business model and commercialisation" } },
+  ] as { who: L; brings: L }[],
+  mechanism: [
+    { name: "GenoBiz™", text: { pl: "rozpoznaje komplementarność ich zasobów.", en: "recognises how their resources complement one another." } },
+    { name: "GAWA Club", text: { pl: "umożliwia budowanie zaufania i wymianę doświadczeń.", en: "makes it possible to build trust and exchange experience." } },
+    { name: "SOPHIA", text: { pl: "identyfikuje, za zgodą uczestników, potencjalne synergie wynikające z rozmów.", en: "identifies, with participants’ consent, potential synergies arising from conversations." } },
+    { name: "AI Venture Integrator", text: { pl: "proponuje stworzenie wspólnego przedsięwzięcia.", en: "proposes creating a joint venture." } },
+    { name: "Synergy Lab", text: { pl: "opracowuje scenariusze współpracy.", en: "develops scenarios for cooperation." } },
+    { name: "MetaPortfolio", text: { pl: "monitoruje rozwój przedsięwzięcia i jego wpływ na cały ekosystem.", en: "follows the venture’s growth and its effect on the whole ecosystem." } },
+  ] as { name: string; text: L }[],
+  discovery: {
+    intro: {
+      pl: "Podczas zatwierdzonej analizy rozmów klubowych AI mogłaby identyfikować:",
+      en: "During an approved analysis of club conversations, AI could identify:",
+    },
+    finds: [
+      { pl: "niezaspokojone potrzeby rynkowe", en: "unmet market needs" },
+      { pl: "niewykorzystane zasoby", en: "unused resources" },
+      { pl: "możliwości komercjalizacji wynalazków", en: "ways to commercialise inventions" },
+      { pl: "komplementarne technologie", en: "complementary technologies" },
+      { pl: "potencjalne zespoły założycielskie", en: "potential founding teams" },
+      { pl: "możliwości wspólnych projektów B+R", en: "opportunities for joint R&D projects" },
+      { pl: "możliwości finansowania", en: "funding opportunities" },
+      { pl: "nowe modele biznesowe", en: "new business models" },
+      { pl: "potencjalne przedsięwzięcia typu joint venture", en: "potential joint ventures" },
+    ] as L[],
+    consent: {
+      pl: "System przedstawiałby uczestnikom prywatną propozycję współpracy. Dopiero po uzyskaniu ich zgody projekt trafiałby do AI Venture Integrator.",
+      en: "The system would present participants with a private proposal for cooperation. Only with their consent would the project move on to the AI Venture Integrator.",
+    },
+  },
+  economies: [
+    { level: "GAWA Club", economy: { pl: "Wisdom Economy — ekonomia mądrości", en: "Wisdom Economy" } },
+    { level: "GenoBiz™", economy: { pl: "Ekonomia komplementarności", en: "The economy of complementarity" } },
+    { level: "AI Venture Integrator", economy: { pl: "Ekonomia synergii", en: "The economy of synergy" } },
+    { level: "Resilience Holding", economy: { pl: "Ekonomia odporności i samowystarczalności", en: "The economy of resilience and self-sufficiency" } },
+    { level: "Feelantrop", economy: { pl: "Ekonomia dziedzictwa", en: "The economy of legacy" } },
+  ] as { level: string; economy: L }[],
+  principle: {
+    pl: "Każdy człowiek posiada zasoby, które w odpowiedniej konfiguracji mogą stać się częścią rozwiązania problemu innego człowieka.",
+    en: "Every person holds resources which, in the right configuration, can become part of the solution to another person’s problem.",
+  },
+  closing: [
+    { pl: "GAWA łączy ludzi.", en: "GAWA connects people." },
+    { pl: "GenoBiz rozpoznaje komplementarność.", en: "GenoBiz recognises complementarity." },
+    { pl: "AI Venture Integrator łączy zasoby.", en: "AI Venture Integrator connects resources." },
+    { pl: "Constellation.love integruje cały ekosystem.", en: "Constellation.love integrates the whole ecosystem." },
+  ] as L[],
+  architect: {
+    pl: "Architektką tego mechanizmu jest Ada S. Margo Marglewska.",
+    en: "The architect of this mechanism is Ada S. Margo Marglewska.",
+  },
+};
 
 export const CYCLE: L[] = [
   { pl: "Doświadczenie", en: "Experience" },

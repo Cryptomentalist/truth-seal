@@ -6,7 +6,7 @@ import GawaShell, { useGawaDay } from "../gawa/Shell";
 import Constellation from "../gawa/Constellation";
 import { MemberCard, Signet, Wordmark } from "../gawa/Signet";
 import {
-  CREED, CYCLE, FINALE, FOUNDER, GAWA_APPLY_PATH, GAWA_MEMBER_PATH, LETTERS, MANIFESTO, MEANINGS, MODULES, MOTTO, PILLARS, SAMPLE_THOUGHT, SEO, STEPS, THOUGHTS, TRIAD,
+  CREED, CYCLE, ECOSYSTEM, FINALE, FOUNDER, GAWA_APPLY_PATH, GAWA_MEMBER_PATH, LETTERS, MANIFESTO, MEANINGS, MODULES, MOTTO, PILLARS, SAMPLE_THOUGHT, SEO, STEPS, THOUGHTS, TRIAD,
 } from "../gawa/content";
 
 const Hero = ({ lang }: { lang: Lang }) => {
@@ -224,7 +224,7 @@ const Modules = ({ lang }: { lang: Lang }) => {
         </div>
         <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2">
           {MODULES.map((m) => (
-            <li key={m.name} className="bg-card p-7">
+            <li key={m.name} className="bg-card p-7 sm:last:odd:col-span-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="break-words text-2xl">{m.name}</h3>
                 <span className="text-[10px] uppercase tracking-[0.25em] text-primary">Coming Soon</span>
@@ -240,6 +240,120 @@ const Modules = ({ lang }: { lang: Lang }) => {
             {en ? "Sample card — concept content of the project." : "Karta przykładowa — treść koncepcyjna projektu."}
           </figcaption>
         </figure>
+      </div>
+    </section>
+  );
+};
+
+const Arrow = () => <span className="block py-2 text-center text-primary" aria-hidden="true">↓</span>;
+
+const Ecosystem = ({ lang }: { lang: Lang }) => {
+  const en = lang === "en";
+  const E = ECOSYSTEM;
+  return (
+    <section id="ekosystem" className="scroll-mt-20 border-t border-border">
+      <div className="gawa-section">
+        <div className="text-center">
+          <p className="gawa-eyebrow">The Ecosystem</p>
+          <h2 className="mt-4 break-words text-4xl sm:text-5xl">{en ? "From Human Potential to Collective Prosperity" : "Od ludzkiego potencjału do zbiorowego dobrobytu"}</h2>
+          {!en && <p className="gawa-serif mt-2 text-lg italic text-muted-foreground">From Human Potential to Collective Prosperity</p>}
+          <p className="mx-auto mt-6 max-w-2xl leading-relaxed text-muted-foreground">{E.lead[lang]}</p>
+        </div>
+
+        <div className="mx-auto mt-14 max-w-3xl">
+          <h3 className="text-center text-2xl sm:text-3xl">{en ? "Architecture of the ecosystem" : "Architektura ekosystemu"}</h3>
+          <div className="mt-8 rounded-3xl border border-border bg-card p-5 sm:p-8">
+            <div className="rounded-2xl border border-primary/60 px-4 py-4 text-center">
+              <p className="break-words text-xl tracking-[0.15em] sm:text-2xl">CONSTELLATION.LOVE</p>
+            </div>
+            <Arrow />
+            <div className="rounded-2xl border border-primary bg-primary px-4 py-4 text-center text-primary-foreground">
+              <p className="gawa-serif break-words text-xl sm:text-2xl">LOVE AI Venture Integrator</p>
+              <p className="mt-1 text-[10px] uppercase leading-relaxed tracking-[0.2em]">Powered by Collective Intelligence &amp; Collective Consciousness</p>
+            </div>
+            <Arrow />
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {E.branches.map((b) => (
+                <li key={b.name} className="rounded-2xl border border-border px-4 py-4 text-center">
+                  <p className="gawa-serif text-xl text-primary">{b.name}</p>
+                  {b.gives.map((g) => <p key={g.en} className="mt-1 break-words text-sm text-muted-foreground">{g[lang]}</p>)}
+                </li>
+              ))}
+            </ul>
+            {E.flow.map((f) => (
+              <div key={f.en}>
+                <Arrow />
+                <div className="rounded-2xl border border-border px-4 py-3 text-center">
+                  <p className="gawa-serif break-words text-xl">{f[lang]}</p>
+                </div>
+              </div>
+            ))}
+            <p className="mt-5 text-center text-sm text-primary"><span aria-hidden="true">↺ </span>{E.loop[lang]}</p>
+          </div>
+        </div>
+
+        <div className="mt-20 grid gap-12 md:grid-cols-2">
+          <div>
+            <h3 className="break-words text-2xl sm:text-3xl">{en ? "How would this mechanism work?" : "Jak działałby ten mechanizm?"}</h3>
+            <p className="mt-3 text-sm text-muted-foreground">{en ? "Imagine six people joining GAWA Club." : "Wyobraź sobie, że do GAWA Club dołącza sześć osób."}</p>
+            <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
+              <div className="flex justify-between gap-4 py-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                <dt>{en ? "Member" : "Członek"}</dt>
+                <dd className="text-right">{en ? "Resource brought" : "Wnoszony zasób"}</dd>
+              </div>
+              {E.members.map((m) => (
+                <div key={m.who.en} className="flex justify-between gap-4 py-3">
+                  <dt className="gawa-serif break-words text-lg">{m.who[lang]}</dt>
+                  <dd className="break-words text-right text-muted-foreground">{m.brings[lang]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-xs text-muted-foreground">{en ? "An illustrative example, not real members." : "Przykład poglądowy, nie rzeczywiści członkowie."}</p>
+          </div>
+          <ol className="space-y-5">
+            {E.mechanism.map((m, i) => (
+              <li key={m.name} className="flex gap-5">
+                <span className="gawa-serif text-2xl text-primary">0{i + 1}</span>
+                <p className="text-sm leading-relaxed text-muted-foreground"><span className="gawa-serif text-lg text-foreground">{m.name}</span> {m.text[lang]}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <article className="mt-20 rounded-3xl border border-border bg-card p-7 md:p-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="break-words text-3xl sm:text-4xl">GAWA Venture Discovery</h3>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-primary">Coming Soon</span>
+          </div>
+          <p className="gawa-serif mt-2 text-xl italic text-primary">From Conversation to Creation</p>
+          {!en && <p className="gawa-serif text-lg italic text-muted-foreground">Od rozmowy do powstania przedsiębiorstwa.</p>}
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{E.discovery.intro[lang]}</p>
+          <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+            {E.discovery.finds.map((f) => <li key={f.en} className="flex gap-3"><span className="text-primary">—</span><span className="break-words">{f[lang]}</span></li>)}
+          </ul>
+          <p className="mt-6 border-l border-primary/60 pl-5 text-sm leading-relaxed">{E.discovery.consent[lang]}</p>
+        </article>
+
+        <div className="mx-auto mt-20 max-w-3xl">
+          <h3 className="text-center text-2xl sm:text-3xl">{en ? "The economic model" : "Model ekonomiczny"}</h3>
+          <dl className="mt-8 divide-y divide-border border-y border-border">
+            {E.economies.map((e) => (
+              <div key={e.level} className="grid gap-1 py-4 sm:grid-cols-2 sm:gap-6">
+                <dt className="gawa-serif break-words text-xl text-primary">{e.level}</dt>
+                <dd className="break-words text-sm leading-relaxed text-muted-foreground sm:self-center">{e.economy[lang]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="mx-auto mt-20 max-w-3xl text-center">
+          <blockquote className="gawa-serif break-words text-2xl italic leading-relaxed sm:text-3xl">„{E.principle[lang]}”</blockquote>
+          <div className="gawa-rule my-10" />
+          <div className="space-y-1">
+            {E.closing.map((c) => <p key={c.en} className="gawa-serif text-xl text-primary sm:text-2xl">{c[lang]}</p>)}
+          </div>
+          <p className="mt-8 text-sm text-muted-foreground">{E.architect[lang]}</p>
+        </div>
       </div>
     </section>
   );
@@ -333,6 +447,7 @@ const GawaPage = () => {
       <Pillars lang={lang} />
       <HowItWorks lang={lang} />
       <Modules lang={lang} />
+      <Ecosystem lang={lang} />
       <Membership lang={lang} />
       <Founder lang={lang} />
       <Finale lang={lang} />
