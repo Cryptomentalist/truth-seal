@@ -40,6 +40,7 @@ import ProjectsPage from "./site/pages/ProjectsPage";
 import GawaPage from "./site/pages/GawaPage";
 import GawaApplyPage from "./site/pages/GawaApplyPage";
 import GawaMemberPage from "./site/pages/GawaMemberPage";
+import GawaMentoringPage from "./site/pages/GawaMentoringPage";
 import AdminGawa from "./pages/AdminGawa";
 import PressPage from "./site/pages/PressPage";
 import DocumentsPage from "./site/pages/DocumentsPage";
@@ -57,6 +58,7 @@ const sitePages = [
   ["gawa-club", GawaPage],
   ["gawa-club/aplikacja", GawaApplyPage],
   ["gawa-club/czlonkostwo", GawaMemberPage],
+  ["gawa-club/mentoring-zbiorowy", GawaMentoringPage],
   ["womenonboards", WobPage],
   ["portal", PortalPage],
   ["o-fundacji", AboutPage],

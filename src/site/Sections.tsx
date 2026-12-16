@@ -101,10 +101,19 @@ export const WomenOnBoards = ({ full = false }: { full?: boolean }) => {
         <ul className="grid gap-4">
           {[
             [en ? "Training" : "Szkolenia", en ? "Exam preparation for supervisory board members." : "Przygotowanie do egzaminu na członkinię rady nadzorczej."],
-            [en ? "Mentoring" : "Mentoring", en ? "One-to-one support from women leaders." : "Wsparcie doświadczonych liderek."],
+            [en ? "Collective mentoring" : "Mentoring zbiorowy", en ? "Shared mentoring with a female moderator · GAWA Club." : "Wspólne mentorowanie z moderatorką · GAWA Club.", lp(lang, "/gawa-club/mentoring-zbiorowy")],
             [en ? "Community" : "Społeczność", en ? "A network of women who change business." : "Sieć kobiet, które zmieniają biznes."],
-          ].map(([t, d]) => (
-            <li key={t} className="site-card"><h3 className="text-lg">{t}</h3><p className="mt-1 text-sm text-muted-foreground">{d}</p></li>
+          ].map(([t, d, path]) => (
+            <li key={t}>
+              {path ? (
+                <Link to={path} className="site-card block transition-shadow hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <h3 className="flex items-center justify-between gap-3 text-lg">{t}<ArrowRight className="h-5 w-5 shrink-0 text-primary" aria-hidden /></h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+                </Link>
+              ) : (
+                <div className="site-card"><h3 className="text-lg">{t}</h3><p className="mt-1 text-sm text-muted-foreground">{d}</p></div>
+              )}
+            </li>
           ))}
         </ul>
       </div>
