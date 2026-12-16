@@ -9,3 +9,5 @@
 - Payment return URLs must pass supabase/functions/_shared/return-url.ts allow-list. Why: block redirects to foreign sites.
 - send-transactional-email trusts only a bearer equal to the service key, never decoded JWT claims. Why: unsigned tokens could be forged.
 - Archive unlock = server-signed 12h token re-checked on every visit; archive pages are lazy-loaded. Why: client flags alone were bypassable.
+- GAWA Club lives in src/site/gawa (copy, shell, signet) with pages GawaPage and GawaApplyPage; every GAWA screen is wrapped in GawaShell, which scopes the `.gawa` tokens. Why: the club keeps its own look without touching the site theme.
+- GAWA applications: one row per account in gawa_applications; applicants may write only while status is draft and only to draft/submitted; status changes and member numbers are admin/trigger-only. Why: admission is a human decision.

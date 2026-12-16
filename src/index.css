@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -371,3 +371,64 @@
 @media (prefers-reduced-motion: reduce) {
   .site-light *, .site-light *::before, .site-light *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* GAWA Club: its own midnight-and-gold identity inside the public site. */
+@layer base {
+  .gawa {
+    --background: 216 22% 5%;
+    --foreground: 40 36% 95%;
+    --card: 218 17% 9%;
+    --card-foreground: 40 36% 95%;
+    --popover: 218 17% 9%;
+    --popover-foreground: 40 36% 95%;
+    --primary: 39 41% 64%;
+    --primary-foreground: 216 22% 5%;
+    --secondary: 341 31% 22%;
+    --secondary-foreground: 40 36% 95%;
+    --muted: 218 14% 13%;
+    --muted-foreground: 214 9% 68%;
+    --accent: 341 31% 22%;
+    --accent-foreground: 40 36% 95%;
+    --border: 39 18% 22%;
+    --input: 39 14% 30%;
+    --ring: 39 41% 64%;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Manrope", "Inter", system-ui, sans-serif;
+  }
+  .gawa.gawa-day {
+    --background: 40 36% 95%;
+    --foreground: 216 22% 8%;
+    --card: 40 45% 98%;
+    --card-foreground: 216 22% 8%;
+    --popover: 40 45% 98%;
+    --popover-foreground: 216 22% 8%;
+    --primary: 37 40% 34%;
+    --primary-foreground: 40 36% 95%;
+    --secondary: 341 31% 22%;
+    --muted: 40 22% 90%;
+    --muted-foreground: 216 10% 34%;
+    --border: 39 26% 80%;
+    --input: 39 20% 68%;
+    --ring: 37 40% 34%;
+  }
+  .gawa h1, .gawa h2, .gawa h3, .gawa .gawa-serif {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+}
+@layer components {
+  .gawa-section { @apply mx-auto max-w-5xl px-5 py-20 md:py-28; }
+  .gawa-eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.3em] text-primary; }
+  .gawa-rule { @apply mx-auto h-px w-16 bg-primary/60; }
+  .gawa-btn { @apply inline-flex items-center justify-center whitespace-normal rounded-full border border-primary/60 px-6 py-3 text-center text-sm font-medium tracking-wide text-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring; }
+  .gawa-btn-solid { @apply bg-primary text-primary-foreground hover:bg-primary/85; }
+  .gawa-card-face {
+    border-color: hsl(39 41% 64% / 0.45);
+    background: linear-gradient(135deg, hsl(218 17% 9%) 0%, hsl(216 22% 5%) 55%, hsl(341 31% 16%) 100%);
+    box-shadow: 0 30px 60px -30px hsl(0 0% 0% / 0.7), inset 0 1px 0 hsl(39 41% 64% / 0.18);
+  }
+}
+@keyframes gawa-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.gawa-fade { animation: gawa-fade 1.2s ease both; }

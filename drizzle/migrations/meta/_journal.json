@@ -43,6 +43,13 @@
       "when": 1796890734319,
       "tag": "0005_has_role_self_only",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797416433856,
+      "tag": "0006_gawa_applications",
+      "breakpoints": true
     }
   ]
 }

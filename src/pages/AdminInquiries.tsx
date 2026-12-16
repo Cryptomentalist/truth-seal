@@ -26,7 +26,7 @@ const AdminInquiries = () => {
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold">Zgłoszenia z formularzy</h1>
-          <div className="flex gap-4 text-sm"><Link to="/admin/archiwum" className="underline">Archiwum starej strony</Link><Link to="/admin/emaile" className="underline">E-maile</Link></div>
+          <div className="flex gap-4 text-sm"><Link to="/admin/archiwum" className="underline">Archiwum starej strony</Link><Link to="/admin/gawa" className="underline">GAWA Club</Link><Link to="/admin/emaile" className="underline">E-maile</Link></div>
         </div>
         {q.isLoading && <p className="mt-6">Ładowanie…</p>}
         {q.error && <p className="mt-6 text-destructive">Nie udało się wczytać zgłoszeń.</p>}

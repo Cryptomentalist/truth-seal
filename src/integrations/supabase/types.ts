@@ -156,6 +156,46 @@ export type Database = {
         }
         Relationships: []
       }
+      gawa_applications: {
+        Row: {
+          answers: NonNullable<Json>
+          created_at: string
+          decided_at: string | null
+          id: string
+          lang: string
+          member_no: string | null
+          status: string
+          submitted_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          lang?: string
+          member_no?: string | null
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          lang?: string
+          member_no?: string | null
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       inquiries: {
         Row: {
           audience: string | null

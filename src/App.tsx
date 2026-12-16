@@ -37,6 +37,9 @@ import WobPage from "./site/pages/WobPage";
 import PortalPage from "./site/pages/PortalPage";
 import AboutPage from "./site/pages/AboutPage";
 import ProjectsPage from "./site/pages/ProjectsPage";
+import GawaPage from "./site/pages/GawaPage";
+import GawaApplyPage from "./site/pages/GawaApplyPage";
+import AdminGawa from "./pages/AdminGawa";
 import PressPage from "./site/pages/PressPage";
 import DocumentsPage from "./site/pages/DocumentsPage";
 import ContactPage from "./site/pages/ContactPage";
@@ -50,6 +53,8 @@ const ArchiveIndex = lazy(() => import("./pages/archive/ArchiveIndex"));
 const sitePages = [
   ["oferta", OfferPage],
   ["projekty", ProjectsPage],
+  ["gawa-club", GawaPage],
+  ["gawa-club/aplikacja", GawaApplyPage],
   ["womenonboards", WobPage],
   ["portal", PortalPage],
   ["o-fundacji", AboutPage],
@@ -129,6 +134,7 @@ const App = () => (
           <Route path="/admin/emaile" element={<AdminEmails />} />
           <Route path="/admin/sklep" element={<AdminShop />} />
           <Route path="/admin/zgloszenia" element={<AdminInquiries />} />
+          <Route path="/admin/gawa" element={<AdminGawa />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
 
