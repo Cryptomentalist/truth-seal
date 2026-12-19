@@ -259,7 +259,6 @@ export const Support = () => {
           <h3 className="text-xl">{en ? "Donation via FSMM" : "Darowizna przez FSMM"}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{en ? "Recipient: " : "Odbiorca: "}{FSMM.name}</p>
           <p className="mt-3 break-words font-mono text-sm">{FSMM.bank}</p>
-          <p className="mt-3 text-sm text-muted-foreground">{en ? "FSMM requires a partner reference in the transfer title. Before sending a donation for Konstelacja.org, confirm the exact reference in the Partner Panel or contact us. The PIT specific purpose below is not a confirmed bank transfer title." : "FSMM wymaga dopisku partnera w tytule przelewu. Przed wpłatą na rzecz Konstelacja.org potwierdź dokładny dopisek w Panelu Partnera lub skontaktuj się z nami. Cel szczegółowy PIT poniżej nie jest potwierdzonym tytułem przelewu."}</p>
         </div>
         <div className="site-card">
           <h3 className="text-xl">{en ? "1.5% of your tax (Poland)" : "1,5% podatku"}</h3>
