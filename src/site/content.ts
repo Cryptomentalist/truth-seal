@@ -2,15 +2,21 @@
 export const ORG = {
   name: "Fundacja Konstelacja.org",
   address: "ul. Morska 30B/5, 84-240 Reda",
-  krs: "0000270261",
-  nip: "[UZUPEŁNIJ]",
-  regon: "[UZUPEŁNIJ]",
+  krs: "0000974966",
+  nip: "5882481701",
+  regon: "522216641",
   email: "fundacja@konstelacja.org",
   founderEmail: "ada@ada-margo.com",
   linkedin: "https://www.linkedin.com/in/ada-margo-marglewska-31699a251/",
+  wob: "https://womenonboards.app",
+};
+
+// FSMM receives PIT allocations and partner donations; this is not Konstelacja’s own account.
+export const FSMM = {
+  name: "Fundacja Studencka „Młodzi-Młodym”",
+  krs: "0000270261",
   bank: "35 2030 0045 1110 0000 0382 5640",
   taxGoal: "KONSTELACJA ORG 24177",
-  wob: "https://womenonboards.app",
 };
 
 export const NAV = [

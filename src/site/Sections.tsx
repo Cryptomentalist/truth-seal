@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink, GraduationCap, Scale, Users } from "lucide-re
 import { Button } from "@/components/ui/button";
 import ada from "@/assets/ada-margo.jpg";
 import logo from "@/assets/constellation-logo.jpg";
-import { ORG, PRESS, SERVICES } from "./content";
+import { FSMM, ORG, PRESS, SERVICES } from "./content";
 import { lp, useLang } from "./lang";
 import InquiryForm from "./InquiryForm";
 
@@ -256,15 +256,18 @@ export const Support = () => {
       <h2 className="text-3xl md:text-4xl">{en ? "Support us" : "Wesprzyj nas"}</h2>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         <div className="site-card">
-          <h3 className="text-xl">{en ? "Donation" : "Darowizna"}</h3>
-          <p className="mt-2 text-sm text-muted-foreground">{ORG.name}</p>
-          <p className="mt-3 break-words font-mono text-sm">{ORG.bank}</p>
+          <h3 className="text-xl">{en ? "Donation via FSMM" : "Darowizna przez FSMM"}</h3>
+          <p className="mt-2 text-sm text-muted-foreground">{en ? "Recipient: " : "Odbiorca: "}{FSMM.name}</p>
+          <p className="mt-3 break-words font-mono text-sm">{FSMM.bank}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{en ? "FSMM requires a partner reference in the transfer title. Before sending a donation for Konstelacja.org, confirm the exact reference in the Partner Panel or contact us. The PIT specific purpose below is not a confirmed bank transfer title." : "FSMM wymaga dopisku partnera w tytule przelewu. Przed wpłatą na rzecz Konstelacja.org potwierdź dokładny dopisek w Panelu Partnera lub skontaktuj się z nami. Cel szczegółowy PIT poniżej nie jest potwierdzonym tytułem przelewu."}</p>
         </div>
         <div className="site-card">
           <h3 className="text-xl">{en ? "1.5% of your tax (Poland)" : "1,5% podatku"}</h3>
           <p className="mt-2 text-sm text-muted-foreground">{en ? "In your PIT form enter:" : "W zeznaniu PIT wpisz:"}</p>
-          <p className="mt-3 text-sm">KRS: <span className="font-mono">{ORG.krs}</span></p>
-          <p className="text-sm">{en ? "Specific purpose: " : "Cel szczegółowy: "}<span className="font-mono">{ORG.taxGoal}</span></p>
+          <p className="mt-3 text-sm">{FSMM.name}</p>
+          <p className="text-sm">KRS: <span className="font-mono">{FSMM.krs}</span></p>
+          <p className="text-sm">{en ? "Specific purpose: " : "Cel szczegółowy: "}<span className="font-mono">{FSMM.taxGoal}</span></p>
+          <p className="mt-3 text-sm text-muted-foreground">{en ? "This is FSMM’s KRS, not Konstelacja.org’s. The specific purpose directs support to Konstelacja.org." : "To KRS FSMM, a nie Fundacji Konstelacja.org. Cel szczegółowy wskazuje wsparcie dla Konstelacja.org."}</p>
         </div>
       </div>
     </Wrap>

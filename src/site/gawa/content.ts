@@ -1,5 +1,7 @@
 // GAWA Club copy (PL/EN). Concept and wording by Ada S. Margo Marglewska.
 // Further languages (NO, DE, FR) plug in by adding a key next to pl/en.
+import { FSMM } from "../content";
+
 export type L = { pl: string; en: string };
 
 export const GAWA_PATH = "/gawa-club";
@@ -423,7 +425,7 @@ export const GAWA_PLANS: { key: "member" | "circle" | "patron" | "legacy"; name:
 export type GawaPriceId = `gawa_${(typeof GAWA_PLANS)[number]["key"]}_${"monthly" | "yearly"}`;
 
 /** Members are asked — not charged — to give 1.5% of their income tax to the foundation. */
-export const TAX_GIFT = { krs: "0000270261", goal: "KONSTELACJA ORG 24177" };
+export const TAX_GIFT = { name: FSMM.name, krs: FSMM.krs, goal: FSMM.taxGoal };
 
 export type GawaAccess = "apply" | "waiting" | "pay" | "member";
 

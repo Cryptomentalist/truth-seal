@@ -32,9 +32,11 @@ const TaxGift = ({ lang }: { lang: Lang }) => {
           : "Każdego członka prosimy także o przekazanie 1,5% podatku dochodowego na Fundację Konstelacja.org. Nic Cię to dodatkowo nie kosztuje — wpisujesz to w rocznym zeznaniu PIT:"}
       </p>
       <p className="mt-3 text-sm">
+        {TAX_GIFT.name}<br />
         KRS <span className="font-mono text-primary">{TAX_GIFT.krs}</span><br />
         {en ? "Specific purpose" : "Cel szczegółowy"}: <span className="font-mono text-primary">{TAX_GIFT.goal}</span>
       </p>
+      <p className="mt-3 text-sm text-muted-foreground">{en ? "This KRS belongs to FSMM. The specific purpose directs support to Konstelacja.org." : "Ten KRS należy do FSMM. Cel szczegółowy wskazuje wsparcie dla Konstelacja.org."}</p>
     </div>
   );
 };

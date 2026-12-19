@@ -55,6 +55,7 @@ const SiteLayout = () => {
             <p className="font-semibold">{ORG.name}</p>
             <p className="mt-2 text-muted-foreground">{ORG.address}</p>
             <p className="text-muted-foreground">KRS {ORG.krs}</p>
+            <p className="text-muted-foreground">NIP {ORG.nip} · REGON {ORG.regon}</p>
             <p className="mt-2"><a href={`mailto:${ORG.email}`} className="underline">{ORG.email}</a></p>
           </div>
           <div className="flex flex-col gap-2">

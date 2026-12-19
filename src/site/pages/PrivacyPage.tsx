@@ -11,7 +11,7 @@ const PrivacyPage = () => {
         <h1 className="text-3xl text-foreground md:text-5xl">{en ? "Privacy policy" : "Polityka prywatności"}</h1>
         <p className="text-xs">[UZUPEŁNIJ] {en ? "Draft for approval by the foundation." : "Wersja robocza do zatwierdzenia przez fundację."}</p>
         <h2>{en ? "Controller" : "Administrator"}</h2>
-        <p>{ORG.name}, {ORG.address}, KRS {ORG.krs}. {en ? "Contact" : "Kontakt"}: {ORG.email}.</p>
+        <p>{ORG.name}, {ORG.address}, KRS {ORG.krs}, NIP {ORG.nip}, REGON {ORG.regon}. {en ? "Contact" : "Kontakt"}: {ORG.email}.</p>
         <h2>{en ? "What we process and why" : "Jakie dane i w jakim celu"}</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>{en ? "Contact and order forms: name, email, phone, message — to handle your request (Art. 6(1)(b) and (f) GDPR)." : "Formularze kontaktu i zamówienia: imię, e-mail, telefon, treść — w celu obsługi zgłoszenia (art. 6 ust. 1 lit. b i f RODO)."}</li>
