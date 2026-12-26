@@ -32,6 +32,45 @@ const GoalsPage = () => {
           <GoalsMap />
         </div>
       </section>
+      <section className="site-section" aria-labelledby="esg-support-heading">
+        <div className="mx-auto max-w-6xl">
+          <p className="site-eyebrow">{en ? "ESG in practice" : "ESG w praktyce"}</p>
+          <h2 id="esg-support-heading" className="mt-3 break-words text-3xl md:text-4xl">
+            {en ? "From a goal to an ESG scenario and a lasting project" : "Od celu do scenariusza ESG i trwałego projektu"}
+          </h2>
+          <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
+            {en
+              ? "The Konstelacja.org Foundation helps organisations move from a chosen goal to a concrete action plan — from an ESG scenario, through implementation, to project durability."
+              : "Fundacja Konstelacja.org pomaga przejść od wybranego celu do konkretnego planu działania — od scenariusza ESG, przez wdrożenie, po trwałość projektu."}
+          </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            <article className="site-card">
+              <h3 className="break-words text-xl">{en ? "ESG scenarios for funding applications" : "Scenariusze ESG pod dofinansowanie"}</h3>
+              <p className="mt-3 text-muted-foreground">
+                {en
+                  ? "We help create ESG scenarios that set out the goal, actions, responsibilities and measurable results. This strengthens a company's position when applying for funding, because the financing institution can see a coherent plan for impact and delivery."
+                  : "Pomagamy tworzyć scenariusze ESG, które pokazują cel, działania, odpowiedzialność i mierzalne rezultaty projektu. Wzmacnia to pozycję firmy przy ubieganiu się o dofinansowanie, ponieważ instytucja finansująca widzi spójny plan wpływu i jego realizacji."}
+              </p>
+            </article>
+            <article className="site-card">
+              <h3 className="break-words text-xl">{en ? "Ready-made ESG implementation solutions" : "Gotowe rozwiązania realizacji ESG"}</h3>
+              <p className="mt-3 text-muted-foreground">
+                {en
+                  ? "We offer ready-made solutions and projects that can be matched to a goal and an organisation's needs. The 17 goals map helps choose a tool, and the foundation helps incorporate it into a coherent action scenario."
+                  : "Oferujemy gotowe rozwiązania i projekty, które można dobrać do celu oraz potrzeb organizacji. Mapa 17 celów pomaga wybrać narzędzie, a fundacja pomaga wkomponować je w spójny scenariusz działania."}
+              </p>
+            </article>
+            <article className="site-card">
+              <h3 className="break-words text-xl">{en ? "Support for project durability" : "Wsparcie dla trwałości projektów"}</h3>
+              <p className="mt-3 text-muted-foreground">
+                {en
+                  ? "We support organisations on the path to lasting projects: planning further action, monitoring results and developing solutions beyond the financing period."
+                  : "Wspieramy organizacje na drodze do trwałości projektów: w planowaniu dalszych działań, monitorowaniu rezultatów i rozwijaniu rozwiązań także po zakończeniu finansowania."}
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
       <section className="site-section bg-secondary/50" aria-labelledby="method-heading">
         <div className="mx-auto max-w-3xl">
           <h2 id="method-heading" className="text-3xl md:text-4xl">{en ? "About the method" : "O metodzie"}</h2>
