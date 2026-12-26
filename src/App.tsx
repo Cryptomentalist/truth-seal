@@ -37,6 +37,7 @@ import WobPage from "./site/pages/WobPage";
 import PortalPage from "./site/pages/PortalPage";
 import AboutPage from "./site/pages/AboutPage";
 import ProjectsPage from "./site/pages/ProjectsPage";
+import GoalsPage from "./site/pages/GoalsPage";
 import GawaPage from "./site/pages/GawaPage";
 import GawaApplyPage from "./site/pages/GawaApplyPage";
 import GawaMemberPage from "./site/pages/GawaMemberPage";
@@ -55,6 +56,7 @@ const ArchiveIndex = lazy(() => import("./pages/archive/ArchiveIndex"));
 const sitePages = [
   ["oferta", OfferPage],
   ["projekty", ProjectsPage],
+  ["17-celow", GoalsPage],
   ["gawa-club", GawaPage],
   ["gawa-club/aplikacja", GawaApplyPage],
   ["gawa-club/czlonkostwo", GawaMemberPage],
