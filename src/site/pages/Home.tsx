@@ -1,7 +1,7 @@
 import SiteSEO from "../SiteSEO";
 import { useLang } from "../lang";
 import { ORG } from "../content";
-import { About, ContactBlock, Hero, Impact, Offer, PortalTeaser, PressList, Support, WomenOnBoards } from "../Sections";
+import { About, ContactBlock, Hero, Impact, MadeInPoland, Offer, PortalTeaser, PressList, Support, WomenOnBoards } from "../Sections";
 
 const Home = () => {
   const en = useLang() === "en";
@@ -23,6 +23,7 @@ const Home = () => {
       <Hero />
       <Impact />
       <WomenOnBoards />
+      <MadeInPoland />
       <Offer />
       <PortalTeaser />
       <About />

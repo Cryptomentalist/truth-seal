@@ -122,6 +122,37 @@ export const WomenOnBoards = ({ full = false }: { full?: boolean }) => {
   );
 };
 
+export const MadeInPoland = () => {
+  const lang = useLang();
+  const en = lang === "en";
+  return (
+    <Wrap className="bg-secondary/50">
+      <div className="site-card flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div>
+          <p className="site-eyebrow">madeinpoland.info</p>
+          <h2 className="mt-3 text-3xl md:text-4xl">Made in Poland</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            {en
+              ? "Discover Polish products, services and people, and help show the world the quality created in Poland."
+              : "Odkrywaj polskie produkty, usługi i osobistości oraz pomagaj pokazać światu jakość powstającą w Polsce."}
+          </p>
+        </div>
+        <Button asChild size="lg" variant="outline" className="rounded-full whitespace-normal">
+          <a
+            href="https://madeinpoland.info"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={en ? "Explore Made in Poland (opens in a new tab)" : "Poznaj Made in Poland (otwiera się w nowej karcie)"}
+          >
+            {en ? "Explore Made in Poland" : "Poznaj Made in Poland"}
+            <ExternalLink className="ml-2 h-4 w-4" aria-hidden />
+          </a>
+        </Button>
+      </div>
+    </Wrap>
+  );
+};
+
 export const Offer = ({ withForm = false, full = false }: { withForm?: boolean; full?: boolean }) => {
   const lang = useLang();
   const en = lang === "en";
