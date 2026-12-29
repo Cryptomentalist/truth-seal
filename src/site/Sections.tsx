@@ -6,6 +6,7 @@ import logo from "@/assets/constellation-logo.jpg";
 import { FSMM, ORG, PRESS, SERVICES } from "./content";
 import { lp, useLang } from "./lang";
 import InquiryForm from "./InquiryForm";
+import ProtectedEmail from "./ProtectedEmail";
 
 const Wrap = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <section className={`site-section ${className}`}><div className="mx-auto max-w-6xl">{children}</div></section>
@@ -286,7 +287,12 @@ export const ContactBlock = ({ full = false }: { full?: boolean }) => {
             <p className="font-medium text-foreground">{ORG.name}</p>
             <p>{ORG.address}</p>
             <p>KRS {ORG.krs} · NIP {ORG.nip} · REGON {ORG.regon}</p>
-            <p className="pt-3"><a className="underline" href={`mailto:${ORG.email}`}>{ORG.email}</a></p>
+            <p className="pt-3"><ProtectedEmail /></p>
+            <p className="pt-2 text-xs leading-relaxed">
+              {en
+                ? "For your safety, do not open suspicious attachments or send sensitive data in a regular email."
+                : "Dla bezpieczeństwa nie otwieraj podejrzanych załączników i nie przesyłaj wrażliwych danych w zwykłym e-mailu."}
+            </p>
             <p><a className="underline" href={ORG.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn — Ada Margo Marglewska</a></p>
           </div>
         </div>

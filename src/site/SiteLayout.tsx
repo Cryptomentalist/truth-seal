@@ -5,6 +5,7 @@ import logo from "@/assets/constellation-logo.jpg";
 import { NAV, ORG } from "./content";
 import { lp, otherLangPath, useLang } from "./lang";
 import CookieBanner from "./CookieBanner";
+import ProtectedEmail from "./ProtectedEmail";
 import { openCookieSettings } from "./consent";
 
 const SiteLayout = () => {
@@ -56,7 +57,7 @@ const SiteLayout = () => {
             <p className="mt-2 text-muted-foreground">{ORG.address}</p>
             <p className="text-muted-foreground">KRS {ORG.krs}</p>
             <p className="text-muted-foreground">NIP {ORG.nip} · REGON {ORG.regon}</p>
-            <p className="mt-2"><a href={`mailto:${ORG.email}`} className="underline">{ORG.email}</a></p>
+            <p className="mt-2"><ProtectedEmail compact /></p>
           </div>
           <div className="flex flex-col gap-2">
             <Link to={lp(lang, "/portal")} className="hover:underline">{en ? "Women's portal" : "Portal dla kobiet"}</Link>

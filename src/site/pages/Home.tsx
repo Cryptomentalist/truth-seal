@@ -15,7 +15,6 @@ const Home = () => {
           "@type": "NGO",
           name: ORG.name,
           url: "https://konstelacja.org",
-          email: ORG.email,
           address: { "@type": "PostalAddress", streetAddress: "ul. Morska 30B/5", postalCode: "84-240", addressLocality: "Reda", addressCountry: "PL" },
           founder: { "@type": "Person", name: "Ada Margo Marglewska" },
           sameAs: [ORG.linkedin],

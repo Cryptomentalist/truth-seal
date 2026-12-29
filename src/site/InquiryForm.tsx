@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ORG, SERVICES } from "./content";
 import { lp, useLang } from "./lang";
+import ProtectedEmail from "./ProtectedEmail";
 
 type Kind = "order" | "waitlist" | "contact";
 
@@ -131,9 +132,9 @@ const InquiryForm = ({ kind, defaultService }: Props) => {
       )}
       <p className="text-xs leading-relaxed text-muted-foreground">
         {en
-          ? `The controller of your data is ${ORG.name}, ${ORG.address}. We process it only to handle this ${kind === "waitlist" ? "waiting-list sign-up" : "request"} (Art. 6(1)(b)/(f) GDPR) and, if you opt in, to send the newsletter (consent, Art. 6(1)(a)). You may access, correct or delete your data and withdraw consent at any time: ${ORG.email}. `
-          : `Administratorem danych jest ${ORG.name}, ${ORG.address}. Przetwarzamy je wyłącznie w celu obsługi ${kind === "waitlist" ? "zapisu na listę oczekujących" : "zgłoszenia"} (art. 6 ust. 1 lit. b/f RODO), a po zaznaczeniu zgody — wysyłki newslettera (art. 6 ust. 1 lit. a). Masz prawo dostępu, sprostowania, usunięcia danych i cofnięcia zgody: ${ORG.email}. `}
-        <Link to={lp(lang, "/polityka-prywatnosci")} className="underline">{en ? "Privacy policy" : "Polityka prywatności"}</Link>
+          ? `The controller of your data is ${ORG.name}, ${ORG.address}. We process it only to handle this ${kind === "waitlist" ? "waiting-list sign-up" : "request"} (Art. 6(1)(b)/(f) GDPR) and, if you opt in, to send the newsletter (consent, Art. 6(1)(a)). You may access, correct or delete your data and withdraw consent at any time: `
+          : `Administratorem danych jest ${ORG.name}, ${ORG.address}. Przetwarzamy je wyłącznie w celu obsługi ${kind === "waitlist" ? "zapisu na listę oczekujących" : "zgłoszenia"} (art. 6 ust. 1 lit. b/f RODO), a po zaznaczeniu zgody — wysyłki newslettera (art. 6 ust. 1 lit. a). Masz prawo dostępu, sprostowania, usunięcia danych i cofnięcia zgody: `}
+        <ProtectedEmail compact />. <Link to={lp(lang, "/polityka-prywatnosci")} className="underline">{en ? "Privacy policy" : "Polityka prywatności"}</Link>
       </p>
       {error && <p className="text-sm text-destructive" role="alert">{error}</p>}
       <Button type="submit" disabled={busy} className="w-full rounded-full whitespace-normal sm:w-auto">
